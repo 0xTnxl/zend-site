@@ -36,7 +36,19 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-const PLACES = ["the canteen", "the market stall", "the bus fare", "the barber", "the ticket gate", "the food truck", "the pharmacy", "the taxi", "the salon", "the door"];
+// Like the home page's ribbons: everyday moments, everywhere. No home country.
+const PLACES = [
+  "ramen in Tokyo",
+  "a taxi in Lagos",
+  "the market in Nairobi",
+  "coffee in Lisbon",
+  "a haircut in São Paulo",
+  "the bus in Manila",
+  "a gig in London",
+  "tacos in Houston",
+  "street food in Seoul",
+  "the canteen in Accra",
+];
 const SELLERS = ["Canteens", "Market traders", "Drivers", "Salons", "Event gates", "Delivery riders", "Tutors", "Pop-ups", "Campus shops", "Night markets"];
 
 const STATEMENT =
@@ -79,6 +91,7 @@ const HOW: { phrase: ReactNode; body: string; art: ReactNode }[] = [
 
 const PAYING = [
   ["Leave your phone behind.", "At the gym, out on a run, hands full or battery dead. Your palm is always with you."],
+  ["Your palm travels with you.", "Ramen in Tokyo comes out of your Zend in euros, if euros are what you use. No card abroad, no exchange counter, no maths."],
   ["Private at the counter.", "They see your first name. Never your balance, your full name or your username."],
   ["One tap to stop it.", "Pause it or delete it in seconds. Tap “Wasn't me” on any payment and palm pay pauses at once."],
 ] as const;
@@ -86,6 +99,7 @@ const PAYING = [
 const SELLING = [
   ["Your phone is the till.", "No card machine to buy, rent or charge. Open Ziro in Zend, type the amount, turn it around."],
   ["Money lands in your Zend.", "The moment it says Paid, it's yours. No waiting days for a payout."],
+  ["Customers from anywhere.", "A visitor from Lisbon pays your stall in Nairobi with their palm. They spend euros, you get shillings."],
   ["One small Ziro fee.", "A tiny fee on each payment and nothing monthly. Refunds are one tap from your Zend."],
 ] as const;
 
@@ -283,6 +297,10 @@ export default function ZiroPage() {
                 <DayReceipt />
               </Reveal>
             </div>
+            <p className="footnote">
+              Example amounts at an example rate; Zend uses the day&rsquo;s. Everyone pays and gets
+              paid in their own currency.
+            </p>
           </div>
         </section>
 

@@ -1,18 +1,29 @@
-import { formatMoney } from "@/lib/money";
+import { convert, formatMoney } from "@/lib/money";
 import { people } from "@/lib/people";
 import { Avatar } from "./Avatar";
 
 // Drawn objects for the Ziro page, in the same family as Illustrations.tsx: real things (a
 // phone at the counter, paint chips, a safe, a receipt, a sticky note), flat warm colours,
 // soft shadows. Everything reads in its resting state; motion only adds to it.
+//
+// Like the home page, Ziro has no home country: every scene is somewhere else, every amount
+// is in that place's (or that person's) own currency, from lib/money's example rates.
 
 /** The six colours the till flashes, as a real challenge would. */
 export const FLASH = ["#ffffff", "#ff3d7f", "#22d3ee", "#b6f03c", "#ffb020", "#8b5cf6"];
 
-const naira = (n: number) => formatMoney(n, "NGN");
-
-/** The example shop on the page: a canteen lunch, priced in naira. */
-export const DEMO = { business: "Ade's Kitchen", amount: naira(2500) };
+/**
+ * The hero scene: Léa, from Lisbon, pays for ramen in Tokyo with her palm. The shop is
+ * priced in yen; it comes out of her Zend in euros.
+ */
+const RAMEN_JPY = 1200;
+export const DEMO = {
+  business: "Kenji's Ramen",
+  city: "Tokyo",
+  amount: formatMoney(RAMEN_JPY, "JPY"),
+  /** What it cost Léa, in her own currency. */
+  theirs: formatMoney(convert(RAMEN_JPY, "JPY", "EUR"), "EUR"),
+};
 
 /** An open hand, palm towards you, with the three main palm lines and the points read from them. */
 export function Hand({ className = "", lines = true }: { className?: string; lines?: boolean }) {
@@ -119,7 +130,7 @@ export function TillDemo() {
       <p className="z-till-landed">
         <Avatar person={people.lea} size={28} />
         <span>
-          <strong>Léa</strong> paid with her palm
+          <strong>Léa</strong> paid {DEMO.theirs} with her palm
         </span>
       </p>
     </div>
@@ -201,15 +212,15 @@ export function LimitsNote() {
   return (
     <div className="z-note" aria-hidden="true">
       <span className="z-note-tape" />
-      <p className="z-note-head">my palm pay rules</p>
+      <p className="z-note-head">Priya&rsquo;s palm pay rules</p>
       <p className="z-note-line">
-        no PIN up to <strong>{naira(5000)}</strong>
+        no PIN up to <strong>{formatMoney(15, "GBP")}</strong>
       </p>
       <p className="z-note-line">
-        <strong>{naira(20000)}</strong> a payment, tops
+        <strong>{formatMoney(80, "GBP")}</strong> a payment, tops
       </p>
       <p className="z-note-line">
-        <strong>{naira(50000)}</strong> a day
+        <strong>{formatMoney(200, "GBP")}</strong> a day
       </p>
       <svg className="z-note-scribble" viewBox="0 0 200 20" preserveAspectRatio="none">
         <path d="M4 14 C 50 4, 120 4, 196 10" pathLength={1} />
@@ -243,37 +254,41 @@ export function Shredded() {
   );
 }
 
-/** The merchant's day: a till receipt of palm payments. */
+/**
+ * A market stall's day in Nairobi: priced in shillings, paid by palms from all over. The
+ * merchant sees their own currency; each customer paid in theirs.
+ */
 export function DayReceipt() {
+  const kes = (n: number) => formatMoney(n, "KES");
   const rows: [string, string, number][] = [
-    ["12:02", "Tola A.", 2500],
-    ["12:04", "Kenji M.", 1800],
-    ["12:05", "Léa D.", 3200],
-    ["12:09", "Femi O.", 2500],
-    ["12:11", "Amara N.", 900],
+    ["09:02", "Wanjiru K.", 450],
+    ["09:04", "Kenji M. · Tokyo", 300],
+    ["09:05", "Léa D. · Lisbon", 650],
+    ["09:09", "Kwame A. · Accra", 450],
+    ["09:11", "Amara N. · New York", 200],
   ];
-  const total = 38500;
+  const total = 9800;
   return (
     <div className="z-receipt-wrap" aria-hidden="true">
       <div className="receipt z-receipt">
-        <p className="receipt-head">ADE&rsquo;S KITCHEN</p>
-        <p className="receipt-sub">Today · paid by palm</p>
+        <p className="receipt-head">WANJIRU&rsquo;S STALL</p>
+        <p className="receipt-sub">Nairobi · today · paid by palm</p>
         <div className="receipt-rows">
           {rows.map(([t, who, amt]) => (
             <p key={t} className="receipt-row">
               <span>{t}</span>
               <span className="receipt-ref">{who}</span>
-              <span>{naira(amt)}</span>
+              <span>{kes(amt)}</span>
             </p>
           ))}
         </div>
         <p className="z-receipt-total">
           <span>Today</span>
-          <span>{naira(total)}</span>
+          <span>{kes(total)}</span>
         </p>
         <p className="z-receipt-fee">
           <span>Ziro fee</span>
-          <span>{naira(total * 0.001)}</span>
+          <span>{kes(total * 0.001)}</span>
         </p>
       </div>
     </div>
@@ -282,7 +297,7 @@ export function DayReceipt() {
 
 /** What lands on the customer's phone after a palm payment. */
 export function PaidNotice() {
-  const { business, amount } = DEMO;
+  const { business, city, amount, theirs } = DEMO;
   return (
     <div className="z-notice" aria-hidden="true">
       <p className="z-notice-top">
@@ -292,9 +307,11 @@ export function PaidNotice() {
         <span className="z-notice-when">now</span>
       </p>
       <p className="z-notice-title">
-        You paid {amount} at {business}
+        You paid {theirs} at {business}
       </p>
-      <p className="z-notice-sub">With your palm · no PIN needed</p>
+      <p className="z-notice-sub">
+        {amount} in {city} · with your palm
+      </p>
       <span className="z-notice-action">Wasn&rsquo;t me</span>
     </div>
   );
