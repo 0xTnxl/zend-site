@@ -230,6 +230,7 @@ export function Shredded() {
             className="z-shred-strip"
             style={{
               ["--x" as string]: `${(i / strips) * 100}%`,
+              ["--p" as string]: `${(i / (strips - 1)) * 100}%`,
               ["--w" as string]: `${100 / strips}%`,
               ["--d" as string]: `${(i % 2 ? 1 : -1) * (6 + (i * 7) % 12)}px`,
               ["--r" as string]: `${(i % 3) - 1}deg`,
