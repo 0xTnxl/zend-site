@@ -9,6 +9,7 @@ export function Footer() {
         </p>
         <nav className="footer-nav" aria-label="Footer">
           <a href={site.appUrl}>Open Zend</a>
+          <a href="/ziro">Ziro</a>
           <a href={site.developersUrl}>Build on Zend</a>
         </nav>
         <p className="footer-legal">© {new Date().getFullYear()} Zend</p>

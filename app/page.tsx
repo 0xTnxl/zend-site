@@ -10,6 +10,7 @@ import { Ribbons } from "@/components/Ribbons";
 import { Statement } from "@/components/Statement";
 import { WorksIn } from "@/components/WorksIn";
 import { ZendNote } from "@/components/ZendNote";
+import { ZiroTeaser } from "@/components/ZiroTeaser";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -57,6 +58,7 @@ export default function Home() {
         <Borderless />
         <Network />
         <Promises />
+        <ZiroTeaser />
         <FinalCta />
       </main>
       <Footer />
