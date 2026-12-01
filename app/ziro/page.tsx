@@ -1,0 +1,348 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { LaunchVideo } from "@/components/LaunchVideo";
+import { LitWords } from "@/components/LitWords";
+import { Reveal } from "@/components/Reveal";
+import { ZMark } from "@/components/ZMark";
+import {
+  DayReceipt,
+  Hand,
+  LimitsNote,
+  PaidNotice,
+  PaintChips,
+  PatternScene,
+  Shredded,
+  TillDemo,
+  Vault,
+} from "@/components/ZiroArt";
+import { site } from "@/lib/site";
+import "./ziro.css";
+
+// Ziro isn't live yet. This page sells the idea; every claim on it is how Ziro is built to
+// work (.kiro/specs/ziro-palm-pay). Copy follows .kiro/steering/user-facing-language.md.
+// Same design language as the home page: paper, type, drawn objects, no boxes.
+
+const title = "Ziro by Zend · Pay with your palm";
+const description =
+  "No phone, no card, no cash. Hold up your hand and it's paid, straight from your Zend. Ziro turns any phone into a till. Coming soon.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/ziro" },
+  openGraph: { title, description, url: `${site.url}/ziro`, siteName: "Zend", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+const PLACES = ["the canteen", "the market stall", "the bus fare", "the barber", "the ticket gate", "the food truck", "the pharmacy", "the taxi", "the salon", "the door"];
+const SELLERS = ["Canteens", "Market traders", "Drivers", "Salons", "Event gates", "Delivery riders", "Tutors", "Pop-ups", "Campus shops", "Night markets"];
+
+const STATEMENT =
+  "Every day you pay for something in person. Lunch, a ride, a haircut. And every time, you reach for something: a card, some cash, a phone that won’t unlock. With Ziro you reach for nothing. Your hand is already there.";
+
+const STEPS = [
+  { title: "They type the amount.", body: "On any phone with Zend. Then they turn it around to face you." },
+  { title: "You show your palm.", body: "About a hand's length from the screen. No app to open, nothing to unlock." },
+  { title: "The screen flashes colour.", body: "A quick burst of light that only a real, living hand can answer." },
+  { title: "Paid.", body: "A couple of seconds, start to finish. The money lands in their Zend." },
+];
+
+const HOW: { phrase: ReactNode; body: string; art: ReactNode }[] = [
+  {
+    phrase: "a pattern, not a picture.",
+    body: "The phone finds the lines and creases of your palm and turns them into numbers. The picture never leaves the phone, and it's thrown away the moment it's read.",
+    art: <PatternScene />,
+  },
+  {
+    phrase: "a flash only skin can answer.",
+    body: "The till lights your palm with colours picked fresh for every payment. Living skin reflects them back in a way a photo, a screen or a recording can't fake in time.",
+    art: <PaintChips />,
+  },
+  {
+    phrase: "a vault nobody can open.",
+    body: "Your pattern is locked twice and only ever unlocked inside sealed hardware that nobody can open, not even Zend. What runs inside is public, and it's checked before it's allowed to switch on.",
+    art: <Vault />,
+  },
+  {
+    phrase: "limits only you can change.",
+    body: "You choose how much can go with just your palm, and the most per payment and per day. No shop, no hacker and no one at Zend can raise them. Above your limit, it asks for your Ziro PIN.",
+    art: <LimitsNote />,
+  },
+  {
+    phrase: "delete means gone.",
+    body: "Every palm pattern has its own lock, and only one. Turn off palm pay and that lock is destroyed. Any copy left anywhere becomes unreadable noise.",
+    art: <Shredded />,
+  },
+];
+
+const PAYING = [
+  ["Leave your phone behind.", "At the gym, out on a run, hands full or battery dead. Your palm is always with you."],
+  ["Private at the counter.", "They see your first name. Never your balance, your full name or your username."],
+  ["One tap to stop it.", "Pause it or delete it in seconds. Tap “Wasn't me” on any payment and palm pay pauses at once."],
+] as const;
+
+const SELLING = [
+  ["Your phone is the till.", "No card machine to buy, rent or charge. Open Ziro in Zend, type the amount, turn it around."],
+  ["Money lands in your Zend.", "The moment it says Paid, it's yours. No waiting days for a payout."],
+  ["One small Ziro fee.", "A tiny fee on each payment and nothing monthly. Refunds are one tap from your Zend."],
+] as const;
+
+const BAR = [
+  { big: "1 in 100,000", body: "The most often Ziro may mistake one person for another." },
+  { big: "Every skin tone", body: "Measured group by group. If any falls short, Ziro waits." },
+  { big: "Every light", body: "Bright sun, dim canteens, old phones and new ones." },
+];
+
+function Track({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
+  return (
+    <div className={reverse ? "marquee-track marquee-track-reverse" : "marquee-track"}>
+      {[...items, ...items].map((t, i) => (
+        <span key={i} className="marquee-item">
+          {t}
+          <span className="marquee-star">✦</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export default function ZiroPage() {
+  return (
+    <>
+      <Header home="/" />
+      <main id="top">
+        {/* ── Hero ── */}
+        <section className="hero z-hero" aria-labelledby="hero-title">
+          <div className="hero-glow z-glow" aria-hidden="true" />
+          <div className="shell hero-grid">
+            <div className="hero-copy">
+              <p className="kicker">Ziro by Zend · Coming soon</p>
+              <h1 id="hero-title" className="hero-title z-hero-title">
+                <span className="hero-line">Pay with</span>
+                <span className="hero-line hero-line-soft">
+                  <span className="hero-any">
+                    your palm.
+                    <svg className="swoosh z-swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="z-swoosh-ink" x1="0" x2="1">
+                          <stop offset="0" stopColor="#ff3d7f" />
+                          <stop offset="0.35" stopColor="#ffb020" />
+                          <stop offset="0.7" stopColor="#22b8d6" />
+                          <stop offset="1" stopColor="#8b5cf6" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M4 18 C 70 6, 190 2, 296 12" pathLength={1} />
+                    </svg>
+                  </span>
+                </span>
+              </h1>
+              <p className="hero-lede">
+                No phone, no card, no cash. Hold up your hand and it&rsquo;s paid, straight from your
+                Zend. Any phone becomes a till.
+              </p>
+              <div className="hero-actions">
+                <a href={site.appUrl} className="pill pill-ink">
+                  Open Zend
+                </a>
+                <a href="#how" className="text-link">
+                  See how it works
+                </a>
+              </div>
+              <p className="hero-note">Free to set up. You choose your limits.</p>
+            </div>
+            <div className="hero-visual">
+              <TillDemo />
+            </div>
+          </div>
+        </section>
+
+        {/* ── Everywhere in person ── */}
+        <section className="ribbons" aria-label="Where Ziro works">
+          <p className="sr-only">
+            Pay with your palm at {PLACES.join(", ")}. Take payments as {SELLERS.join(", ")}.
+          </p>
+          <div className="marquee marquee-green" aria-hidden="true">
+            <Track items={PLACES} />
+          </div>
+          <div className="marquee marquee-ink" aria-hidden="true">
+            <Track items={SELLERS} reverse />
+          </div>
+        </section>
+
+        {/* ── Why ── */}
+        <section className="statement" aria-label="Why Ziro">
+          <div className="shell statement-grid">
+            <LitWords text={STATEMENT} />
+            <Reveal className="z-statement-art">
+              <Hand className="z-hand-big" />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── The checkout ── */}
+        <section className="promises" aria-labelledby="z-steps-title">
+          <div className="shell">
+            <Reveal as="h2" className="section-title">
+              <span id="z-steps-title">Hold up your hand. That&rsquo;s the checkout.</span>
+            </Reveal>
+            <ol className="promise-list z-steps">
+              {STEPS.map((s, i) => (
+                <Reveal key={s.title} as="li" className="promise" delay={i * 70}>
+                  <p className="z-step-n">{i + 1}</p>
+                  <p className="z-step-title">{s.title}</p>
+                  <p className="z-step-body">{s.body}</p>
+                </Reveal>
+              ))}
+            </ol>
+            <Reveal as="p" className="footnote z-steps-note">
+              A bigger amount, or something looks unusual? It asks for your 4-digit Ziro PIN, on a
+              number pad that shuffles every time.
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── How it works ── */}
+        <section id="how" className="anywhere" aria-labelledby="z-how-title">
+          <div className="shell anywhere-grid">
+            <div className="anywhere-head">
+              <h2 id="z-how-title" className="anywhere-title">
+                Feels like magic. Built like a vault.
+              </h2>
+              <p className="anywhere-hint">Your palm becomes&hellip;</p>
+            </div>
+            <ol className="anywhere-list">
+              {HOW.map((h, i) => (
+                <li key={i} className="anywhere-item z-how-item">
+                  <Reveal>
+                    <p className="anywhere-prefix">Your palm becomes</p>
+                    <h3 className="anywhere-phrase">{h.phrase}</h3>
+                    <p className="anywhere-body">{h.body}</p>
+                  </Reveal>
+                  <Reveal className="anywhere-scene" delay={100}>
+                    {h.art}
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ── Nobody ── */}
+        <section className="z-nobody" aria-label="Who can move your money">
+          <div className="shell">
+            <Reveal as="p" className="z-nobody-line">
+              Not the shop. Not a hacker. <span className="z-nobody-zend">Not even Zend.</span>
+            </Reveal>
+            <Reveal as="p" className="lede z-nobody-sub" delay={80}>
+              Nobody but you can link your palm to your money, or take more than you allowed.
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── Both sides of the counter ── */}
+        <section className="borderless z-sides" aria-labelledby="z-sides-title">
+          <div className="shell">
+            <Reveal as="h2" className="section-title">
+              <span id="z-sides-title">Made for both sides of the counter.</span>
+            </Reveal>
+            <div className="z-side">
+              <div>
+                <Reveal as="p" className="kicker">
+                  If you&rsquo;re paying
+                </Reveal>
+                <dl className="z-side-list">
+                  {PAYING.map(([t, b], i) => (
+                    <Reveal key={t} delay={i * 70}>
+                      <dt>{t}</dt>
+                      <dd>{b}</dd>
+                    </Reveal>
+                  ))}
+                </dl>
+              </div>
+              <Reveal className="z-side-art" delay={120}>
+                <PaidNotice />
+              </Reveal>
+            </div>
+            <div className="z-side z-side-flip">
+              <div>
+                <Reveal as="p" className="kicker">
+                  If you&rsquo;re getting paid
+                </Reveal>
+                <dl className="z-side-list">
+                  {SELLING.map(([t, b], i) => (
+                    <Reveal key={t} delay={i * 70}>
+                      <dt>{t}</dt>
+                      <dd>{b}</dd>
+                    </Reveal>
+                  ))}
+                </dl>
+              </div>
+              <Reveal className="z-side-art" delay={120}>
+                <DayReceipt />
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* ── The bar ── */}
+        <section className="z-gate" aria-labelledby="z-gate-title">
+          <div className="shell">
+            <Reveal as="p" className="kicker">
+              Before it switches on
+            </Reveal>
+            <Reveal as="h2" className="section-title">
+              <span id="z-gate-title">Built for every hand, or not at all.</span>
+            </Reveal>
+            <Reveal as="p" className="lede" delay={80}>
+              Ziro won&rsquo;t take a single real payment until it clears the bar. It has to tell people
+              apart, catch photos and screens, and work just as well for everyone. It&rsquo;s trained
+              with people who chose to help, and nobody else.
+            </Reveal>
+            <dl className="z-bar">
+              {BAR.map((b, i) => (
+                <Reveal key={b.big} className="z-bar-item" delay={i * 90}>
+                  <dt>{b.big}</dt>
+                  <dd>{b.body}</dd>
+                </Reveal>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ── Final ── */}
+        <section className="final" aria-labelledby="final-title">
+          <ZMark className="final-watermark" />
+          <Hand className="z-final-hand" lines={false} />
+          <div className="shell final-inner">
+            <Reveal as="h2" className="final-title z-final-title">
+              <span id="final-title">The future of paying is in your hands.</span>
+            </Reveal>
+            <Reveal as="p" className="final-lede z-final-lede" delay={80}>
+              Get Zend now. The day Ziro switches on, setting up your palm takes a couple of minutes,
+              and your phone is already a till.
+            </Reveal>
+            <Reveal className="final-actions" delay={140}>
+              <a href={site.appUrl} className="pill pill-light">
+                Open Zend
+              </a>
+              {site.playStoreUrl && (
+                <a href={site.playStoreUrl} className="pill pill-ghost">
+                  Get it on Google Play
+                </a>
+              )}
+              {site.appStoreUrl && (
+                <a href={site.appStoreUrl} className="pill pill-ghost">
+                  Download on the App Store
+                </a>
+              )}
+            </Reveal>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <LaunchVideo />
+    </>
+  );
+}

@@ -1,0 +1,755 @@
+/* Ziro page. Same identity as the home page (globals.css): paper, ink, type, drawn objects,
+   no boxes. The only Ziro addition is the till's flash colours, used sparingly: the swoosh,
+   the glow, the paint chips and the flash itself. Layout comes from the home page's classes;
+   this file adds the objects and a few small layouts. */
+
+/* ── Hero ─────────────────────────────────────────────────────── */
+
+.z-glow {
+  background:
+    radial-gradient(closest-side at 30% 35%, rgba(255, 176, 32, 0.28), transparent),
+    radial-gradient(closest-side at 72% 38%, rgba(34, 211, 238, 0.24), transparent),
+    radial-gradient(closest-side at 52% 76%, rgba(255, 61, 127, 0.2), transparent),
+    radial-gradient(closest-side at 24% 74%, rgba(139, 92, 246, 0.18), transparent);
+}
+.z-hero-title {
+  font-size: clamp(52px, 7.6vw, 112px);
+}
+.z-swoosh path {
+  stroke: url(#z-swoosh-ink);
+  stroke-width: 5;
+}
+
+/* ── The till: a phone turned to face you, on an 8 s loop ─────── */
+
+.z-till {
+  position: relative;
+  width: min(290px, 74vw);
+  padding-bottom: 40px;
+  animation: float 7s ease-in-out infinite;
+}
+.z-phone {
+  position: relative;
+  aspect-ratio: 9 / 19;
+  border-radius: 46px;
+  background: #121211;
+  padding: 11px;
+  transform: rotate(-4deg);
+  box-shadow:
+    inset 0 0 0 1.5px #2b2a27,
+    0 50px 70px -36px rgba(15, 15, 14, 0.55),
+    0 18px 30px -20px rgba(15, 15, 14, 0.35);
+}
+.z-phone-notch {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  border-radius: 999px;
+  background: #121211;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+.z-scr {
+  position: absolute;
+  inset: 11px;
+  border-radius: 36px;
+  padding: 56px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0;
+  animation: 8s linear infinite;
+}
+.z-scr-amount {
+  background: var(--page);
+  animation-name: z-show-amount;
+}
+.z-scr-palm {
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 1;
+  animation-name: z-show-palm;
+}
+.z-scr-flash {
+  justify-content: center;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 600;
+  animation-name: z-show-flash, z-flash-cycle;
+}
+.z-scr-paid {
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper);
+  animation-name: z-show-paid;
+}
+@keyframes z-show-amount {
+  0%, 17% { opacity: 1; }
+  19%, 100% { opacity: 0; }
+}
+@keyframes z-show-palm {
+  0%, 17% { opacity: 0; }
+  19%, 57% { opacity: 1; }
+  59%, 100% { opacity: 0; }
+}
+@keyframes z-show-flash {
+  0%, 57% { opacity: 0; }
+  59%, 74% { opacity: 1; }
+  76%, 100% { opacity: 0; }
+}
+@keyframes z-show-paid {
+  0%, 74% { opacity: 0; }
+  76%, 98% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes z-flash-cycle {
+  0%, 60% { background: #fff; }
+  62.5% { background: #ff3d7f; }
+  65% { background: #22d3ee; }
+  67.5% { background: #b6f03c; }
+  70% { background: #ffb020; }
+  72.5% { background: #8b5cf6; }
+  75%, 100% { background: #fff; }
+}
+.z-scr-biz {
+  font-size: 13px;
+  color: var(--muted);
+}
+.z-scr-amount-big {
+  margin-top: 4px;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.z-keys {
+  margin-top: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 10px;
+  text-align: center;
+  font-size: 19px;
+}
+.z-scr-charge {
+  margin-top: 16px;
+  width: 100%;
+  padding: 13px 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.z-scr-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255, 254, 252, 0.6);
+}
+.z-scr-top strong {
+  color: var(--paper);
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.z-viewfinder {
+  position: relative;
+  margin-top: 16px;
+  width: 100%;
+  flex: 1;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 40%, #3a3631, #1c1b19);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.z-hand-rise {
+  width: 70%;
+  animation: z-rise 8s var(--ease) infinite;
+}
+@keyframes z-rise {
+  0%, 19% { transform: translateY(40%); opacity: 0; }
+  28%, 100% { transform: none; opacity: 1; }
+}
+.z-scanline {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fffefc, transparent);
+  animation: z-scan 2s ease-in-out infinite alternate;
+}
+@keyframes z-scan {
+  from { top: 22%; }
+  to { top: 78%; }
+}
+.z-progress {
+  margin-top: 14px;
+  width: 100%;
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(255, 254, 252, 0.18);
+  overflow: hidden;
+}
+.z-progress span {
+  display: block;
+  height: 100%;
+  width: 70%;
+  background: var(--paper);
+  border-radius: inherit;
+  animation: z-fill 8s linear infinite;
+}
+@keyframes z-fill {
+  0%, 26% { width: 0; }
+  56%, 100% { width: 100%; }
+}
+.z-scr-guide {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+.z-check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--positive);
+  display: grid;
+  place-items: center;
+}
+.z-check svg {
+  width: 32px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.z-paid-word {
+  margin-top: 14px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.z-paid-meta {
+  font-size: 13px;
+  color: rgba(255, 254, 252, 0.7);
+}
+/* Same chip as the home page's "Landed with Léa in Lisbon". */
+.z-till-landed {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px 7px 7px;
+  border-radius: 999px;
+  background: rgba(255, 254, 252, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 30px -16px rgba(15, 15, 14, 0.4);
+  font-size: 14px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ── Hand ─────────────────────────────────────────────────────── */
+
+.z-hand {
+  display: block;
+  overflow: visible;
+}
+.z-hand-lines path {
+  fill: none;
+  stroke: #fffefc;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: z-trace 3.4s var(--ease) infinite;
+}
+@keyframes z-trace {
+  0% { stroke-dashoffset: 1; }
+  40%, 100% { stroke-dashoffset: 0; }
+}
+.z-hand-lines circle {
+  fill: var(--signal);
+  stroke: #fffefc;
+  stroke-width: 1.4;
+  animation: z-blink 3.4s ease-in-out infinite;
+}
+@keyframes z-blink {
+  0%, 30% { opacity: 0; transform: scale(0.4); }
+  50%, 100% { opacity: 1; transform: none; }
+}
+.z-hand-lines circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.z-statement-art {
+  justify-self: end;
+  width: min(320px, 70vw);
+}
+.z-hand-big {
+  width: 100%;
+  filter: drop-shadow(0 30px 30px rgba(120, 70, 40, 0.25));
+  transform: rotate(8deg);
+}
+
+/* ── Checkout steps (on the home page's promise grid) ─────────── */
+
+.z-steps {
+  list-style: none;
+  padding: 0;
+}
+.z-step-n {
+  font-size: clamp(64px, 6vw, 96px);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  color: var(--faint);
+  margin-bottom: 18px;
+}
+.z-steps .promise:nth-child(3) .z-step-n {
+  background: linear-gradient(100deg, #ff3d7f, #ffb020 40%, #22b8d6 75%, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.z-steps .promise:last-child .z-step-n {
+  color: var(--positive);
+}
+.z-step-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.z-step-body {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.z-steps-note {
+  margin-top: clamp(40px, 5vw, 64px);
+  max-width: 52ch;
+  font-size: 15px;
+}
+
+/* ── How it works: the objects ────────────────────────────────── */
+
+.z-how-item .anywhere-phrase {
+  font-size: clamp(40px, 5vw, 76px);
+}
+/* "Your palm becomes…" sits beside the list; each phrase finishes the sentence. */
+.z-pattern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.z-pattern-hand {
+  width: 56%;
+  filter: drop-shadow(0 24px 24px rgba(120, 70, 40, 0.22));
+}
+.z-pattern-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  max-width: 320px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+.z-pattern-strip span {
+  animation: z-tick 3.4s var(--ease) infinite;
+}
+@keyframes z-tick {
+  0%, 35% { opacity: 0.15; }
+  55%, 100% { opacity: 1; }
+}
+
+.z-chips {
+  position: relative;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.z-chip {
+  position: absolute;
+  bottom: 0;
+  width: 112px;
+  height: 260px;
+  padding: 10px 10px 16px;
+  background: #fffefc;
+  border-radius: 4px;
+  box-shadow: 0 20px 30px -22px rgba(15, 15, 14, 0.5);
+  transform-origin: 50% 100%;
+  transform: rotate(calc(var(--i) * 11deg));
+  transition: transform 0.6s var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.z-chip-swatch {
+  height: 150px;
+  border-radius: 2px;
+  background: var(--c);
+}
+.z-chip-line {
+  height: 6px;
+  width: 70%;
+  border-radius: 3px;
+  background: var(--line);
+}
+.z-chip-line-short {
+  width: 42%;
+}
+.anywhere-scene:hover .z-chip {
+  transform: rotate(calc(var(--i) * 15deg));
+}
+
+.z-vault,
+.z-shred {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.z-vault-svg {
+  width: min(280px, 100%);
+  filter: drop-shadow(0 30px 30px rgba(15, 15, 14, 0.18));
+}
+.z-vault-dial {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: z-dial 6s var(--ease) infinite;
+}
+@keyframes z-dial {
+  0%, 15% { transform: rotate(0); }
+  35% { transform: rotate(140deg); }
+  55% { transform: rotate(60deg); }
+  75%, 100% { transform: rotate(0); }
+}
+.z-tag {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.z-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+/* Sticky note, like the one on the home page's bank statement. */
+.z-note {
+  position: relative;
+  max-width: 300px;
+  padding: 34px 26px 28px;
+  background: #fbf1bf;
+  border-radius: 2px 2px 12px 2px;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.06),
+    0 24px 30px -18px rgba(90, 70, 10, 0.45);
+  transform: rotate(3deg);
+  font-style: italic;
+  color: #3a3324;
+}
+.z-note-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.z-note-head {
+  font-size: 15px;
+  color: #6b6040;
+}
+.z-note-line {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 1.3;
+}
+.z-note-line strong {
+  font-weight: 600;
+  color: #1d1a12;
+}
+.z-note-scribble {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 16px;
+  width: calc(100% - 52px);
+  height: 12px;
+  overflow: visible;
+}
+.z-note-scribble path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.z-shred-card {
+  position: relative;
+  width: min(280px, 100%);
+  aspect-ratio: 1.6;
+}
+.z-shred-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: var(--w);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(15, 15, 14, 0.2) 1.5px, transparent 2px) 0 0 / 12px 12px,
+    #fffefc;
+  box-shadow: 0 16px 22px -18px rgba(15, 15, 14, 0.5);
+  animation: z-shred 5s var(--ease) infinite;
+}
+.z-shred-strip:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.z-shred-strip:last-child {
+  border-radius: 0 10px 10px 0;
+}
+@keyframes z-shred {
+  0%, 20% { transform: none; opacity: 1; }
+  45%, 80% { transform: translateY(var(--d)) rotate(var(--r)); opacity: 0.35; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* ── Nobody ───────────────────────────────────────────────────── */
+
+.z-nobody {
+  padding: clamp(96px, 12vw, 180px) 0;
+  text-align: center;
+}
+.z-nobody-line {
+  margin: 0 auto;
+  max-width: 16ch;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.z-nobody-zend {
+  font-weight: 300;
+}
+.z-nobody-sub {
+  margin: 28px auto 0;
+}
+
+/* ── Both sides ───────────────────────────────────────────────── */
+
+.z-side {
+  margin-top: clamp(56px, 7vw, 104px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 112px);
+  align-items: center;
+}
+.z-side-flip > :first-child {
+  order: 2;
+}
+.z-side-list {
+  display: grid;
+  gap: 28px;
+}
+.z-side-list dt {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.z-side-list dd {
+  margin-top: 8px;
+  max-width: 38ch;
+  color: var(--muted);
+  font-size: 17px;
+  text-wrap: pretty;
+}
+.z-side-art {
+  display: flex;
+  justify-content: center;
+}
+
+/* A notification, the same near-white card language as the home page's mail letter. */
+.z-notice {
+  width: min(340px, 100%);
+  padding: 16px 18px 18px;
+  border-radius: 22px;
+  background: rgba(255, 254, 252, 0.92);
+  box-shadow: 0 30px 50px -30px rgba(15, 15, 14, 0.45);
+  transform: rotate(-3deg);
+}
+.z-notice-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.z-notice-top img {
+  border-radius: 5px;
+}
+.z-notice-when {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--faint);
+}
+.z-notice-title {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.z-notice-sub {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.z-notice-action {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--page);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.z-receipt-wrap {
+  width: min(340px, 100%);
+}
+.z-receipt {
+  transform: rotate(-2deg);
+}
+.z-receipt-total,
+.z-receipt-fee {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+.z-receipt-total {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #cfccc3;
+  color: #1f1e1b;
+  font-weight: 700;
+}
+.z-receipt-fee {
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .z-side {
+    grid-template-columns: 1fr;
+  }
+  .z-side-flip > :first-child {
+    order: 0;
+  }
+}
+
+/* ── The bar ──────────────────────────────────────────────────── */
+
+.z-gate {
+  padding: clamp(64px, 8vw, 120px) 0 clamp(96px, 12vw, 180px);
+}
+.z-gate .lede {
+  max-width: 44ch;
+}
+.z-bar {
+  margin-top: clamp(48px, 6vw, 88px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px);
+}
+.z-bar-item dt {
+  font-size: clamp(34px, 3.6vw, 54px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.z-bar-item dd {
+  margin-top: 14px;
+  max-width: 26ch;
+  color: var(--muted);
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  .z-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Final ────────────────────────────────────────────────────── */
+
+.z-final-hand {
+  position: absolute;
+  left: -6%;
+  bottom: -26%;
+  width: min(40vw, 440px);
+  opacity: 0.1;
+  z-index: -1;
+  transform: rotate(14deg);
+}
+.z-final-title {
+  max-width: 13ch;
+}
+.z-final-lede {
+  max-width: 40ch;
+}
+
+@media (max-width: 960px) {
+  .z-statement-art {
+    justify-self: center;
+    width: min(240px, 60vw);
+  }
+}
+
+/* Reduced motion: still frames. The till rests on the palm screen, palm lines drawn. */
+@media (prefers-reduced-motion: reduce) {
+  .z-scr,
+  .z-hand-rise,
+  .z-hand-lines path,
+  .z-hand-lines circle,
+  .z-scanline,
+  .z-progress span,
+  .z-pattern-strip span,
+  .z-vault-dial,
+  .z-shred-strip,
+  .z-till {
+    animation: none !important;
+  }
+  .z-scr-palm {
+    opacity: 1;
+  }
+  .z-hand-lines path {
+    stroke-dashoffset: 0;
+  }
+  .z-hand-lines circle {
+    opacity: 1;
+    transform: none;
+  }
+}

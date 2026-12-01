@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { WatchVideo } from "./LaunchVideo";
 
-export function Header() {
+/** `home` is where the logo goes: the top of this page on the home page, the home page elsewhere. */
+export function Header({ home = "#top" }: { home?: string }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -17,7 +18,7 @@ export function Header() {
   return (
     <header className={scrolled ? "header header-scrolled" : "header"}>
       <div className="shell header-row">
-        <a href="#top" className="brand" aria-label="Zend, back to top">
+        <a href={home} className="brand" aria-label={home === "#top" ? "Zend, back to top" : "Zend home"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/zend-mark.png" alt="" width={28} height={28} />
           <span>Zend</span>
