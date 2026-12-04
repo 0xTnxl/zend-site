@@ -39,7 +39,10 @@ html {
 
 body {
   margin: 0;
-  overflow-x: hidden;
+  /* `clip`, not `hidden`: html's overflow isn't `visible`, so body's isn't passed to the
+     viewport, and `hidden` would make body its own (never-scrolling) scroll box. Every
+     position: sticky inside would then stick to body instead of the window, i.e. never. */
+  overflow-x: clip;
   background: var(--page);
   color: var(--ink);
   font-family:
