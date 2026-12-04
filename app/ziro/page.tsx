@@ -17,17 +17,24 @@ import {
   TillDemo,
   Vault,
 } from "@/components/ZiroArt";
-import { VerifySheet } from "@/components/IdentityArt";
+import { PalmScan, PLACES as ZENDID_PLACES } from "@/components/IdentityArt";
 import { site } from "@/lib/site";
 import "./ziro.css";
 
-// Ziro isn't live yet. This page sells the idea; every claim on it is how Ziro is built to
-// work (.kiro/specs/ziro-palm-pay). Copy follows .kiro/steering/user-facing-language.md.
+// Ziro is ZendID at the counter: palm pay for merchants, the first ZendID application. It isn't
+// live yet. This page sells the idea; every claim on it is how Ziro is built to work
+// (.kiro/specs/ziro-palm-pay, ziro/enclave). Two ways to pay, as the till does them:
+// - palm alone: matched inside the sealed vault among people with palm pay, only when they pay;
+// - @name first (customer_tag, src/ziro/charges.rs): both palms checked 1:1 against that one
+//   person (matching.rs `verify`). Needs the front-camera flash (routes.rs); repeated wrong palms
+//   pause paying with that @name and tell its owner (src/ziro/enclave_link.rs).
+// The colour flash only happens on the front camera; the back camera always asks for the PIN.
+// Copy follows .kiro/steering/user-facing-language.md and docs/marketing/04-zendid.md.
 // Same design language as the home page: paper, type, drawn objects, no boxes.
 
-const title = "Ziro by Zend · Pay with your palm";
+const title = "Ziro · ZendID at the counter · Pay with your palm";
 const description =
-  "No phone, no card, no cash. Hold up your hand and it's paid, straight from your Zend. Ziro turns any phone into a till. Coming soon.";
+  "Ziro is ZendID at the counter. No phone, no card, no cash: hold up your hand and it's paid, straight from your Zend. Any phone becomes a till. Coming soon.";
 
 export const metadata: Metadata = {
   title,
@@ -58,9 +65,19 @@ const STATEMENT =
 const STEPS = [
   { title: "They type the amount.", body: "On any phone with Zend. Then they turn it around to face you." },
   { title: "You show your palm.", body: "About a hand's length from the screen. No app to open, nothing to unlock." },
-  { title: "The screen flashes colour.", body: "A quick burst of light that only a real, living hand can answer." },
-  { title: "Paid.", body: "A couple of seconds, start to finish. The money lands in their Zend." },
+  { title: "The screen flashes colour.", body: "On the front camera, a quick burst of light that only a real, living hand can answer." },
+  { title: "Paid.", body: "The money lands in their Zend. You get a notification, with a “Wasn’t me” button." },
 ];
+
+// The two ways to pay at a Ziro till. Same palm, same vault; the @name narrows it to you.
+const WAYS = [
+  ["Just your palm.", "Hold it up and it's paid. It's matched inside the sealed vault, only at the moment you pay and only among people who turned on palm pay. The shop sees your first name."],
+  ["Your @name, then both palms.", "Type your @name at the till and show both palms. Each has to match you, and only you, so the shop knows it's really you. They see the @name you typed."],
+  ["The wrong palm gets nowhere.", "If someone else's palm keeps failing your @name, paying with your @name pauses and you're told."],
+] as const;
+
+// ZendID beyond the counter: the sealed objects from the ZendID page.
+const BEYOND = ZENDID_PLACES.filter((p) => ["At the gate", "At the polls", "At sign-up"].includes(p.where));
 
 const HOW: { phrase: ReactNode; body: string; art: ReactNode }[] = [
   {
@@ -70,7 +87,7 @@ const HOW: { phrase: ReactNode; body: string; art: ReactNode }[] = [
   },
   {
     phrase: "a flash only skin can answer.",
-    body: "The till lights your palm with colours picked fresh for every payment. Living skin reflects them back in a way a photo, a screen or a recording can't fake in time.",
+    body: "On the front camera, the till lights your palm with colours picked fresh for every payment. Living skin reflects them back in a way a photo, a screen or a recording can't fake in time.",
     art: <PaintChips />,
   },
   {
@@ -101,7 +118,7 @@ const SELLING = [
   ["Your phone is the till.", "No card machine to buy, rent or charge. Open Ziro in Zend, type the amount, turn it around."],
   ["Money lands in your Zend.", "The moment it says Paid, it's yours. No waiting days for a payout."],
   ["Customers from anywhere.", "A visitor from Lisbon pays your stall in Nairobi with their palm. They spend euros, you get shillings."],
-  ["One small Ziro fee.", "A tiny fee on each payment and nothing monthly. Refunds are one tap from your Zend."],
+  ["One small Ziro fee: 0.1%.", "That's 0.1% of each payment, and nothing monthly. Refunds are one tap from your Zend."],
 ] as const;
 
 const BAR = [
@@ -133,7 +150,7 @@ export default function ZiroPage() {
           <div className="hero-glow z-glow" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <a href="/zendid" className="kicker z-parent">Ziro · a ZendID app · Coming soon</a>
+              <a href="/zendid" className="kicker z-parent">Ziro · ZendID at the counter · Coming soon</a>
               <h1 id="hero-title" className="hero-title z-hero-title">
                 <span className="hero-line">Pay with</span>
                 <span className="hero-line hero-line-soft">
@@ -212,8 +229,40 @@ export default function ZiroPage() {
               ))}
             </ol>
             <Reveal as="p" className="footnote z-steps-note">
-              A bigger amount, or something looks unusual? It asks for your 4-digit Ziro PIN, on a
-              number pad that shuffles every time.
+              A bigger amount, a till using its back camera, or something looks unusual? It asks for
+              your 4-digit Ziro PIN, on a number pad that shuffles every time.
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── Your @name (ZendID at the counter) ── */}
+        <section className="z-name" aria-labelledby="z-name-title">
+          <div className="shell z-name-grid">
+            <div>
+              <Reveal as="p" className="kicker">
+                Ziro runs on ZendID
+              </Reveal>
+              <Reveal as="h2" className="section-title">
+                <span id="z-name-title">Your @name, then your hand.</span>
+              </Reveal>
+              <Reveal as="p" className="lede z-name-lede" delay={80}>
+                Pay with your palm on its own, or type your @name first. Then your palm only has to match
+                you, not everyone on Zend.
+              </Reveal>
+              <dl className="z-side-list z-name-list">
+                {WAYS.map(([t, b], i) => (
+                  <Reveal key={t} delay={i * 70}>
+                    <dt>{t}</dt>
+                    <dd>{b}</dd>
+                  </Reveal>
+                ))}
+              </dl>
+              <Reveal as="p" className="footnote z-name-note" delay={120}>
+                Paying with your @name uses the colour flash, so the till has to use its front camera.
+              </Reveal>
+            </div>
+            <Reveal className="z-name-art" delay={100}>
+              <PalmScan id="scan-ziro" />
             </Reveal>
           </div>
         </section>
@@ -330,29 +379,40 @@ export default function ZiroPage() {
           </div>
         </section>
 
-        {/* ── Part of ZendID ── */}
+        {/* ── Beyond the counter: the rest of ZendID ── */}
         <section className="z-parent-band" aria-labelledby="z-parent-title">
-          <div className="shell z-parent-grid">
-            <div>
-              <Reveal as="p" className="kicker">
-                Part of ZendID
-              </Reveal>
-              <Reveal as="h2" className="section-title">
-                <span id="z-parent-title">The same palm proves your @name.</span>
-              </Reveal>
-              <Reveal as="p" className="lede" delay={80}>
-                Ziro is ZendID at the counter. With your yes, the same palm proves your @name at a door, an event
-                gate or an app. They learn it&rsquo;s really you, never your palm or your money.
-              </Reveal>
-              <Reveal delay={140}>
-                <a href="/zendid" className="text-link z-parent-link">
-                  See ZendID →
-                </a>
-              </Reveal>
+          <div className="shell">
+            <div className="zid-places-head z-parent-head">
+              <div>
+                <Reveal as="p" className="kicker">
+                  Part of ZendID
+                </Reveal>
+                <Reveal as="h2" className="zid-places-title">
+                  <span id="z-parent-title">The counter is just the start.</span>
+                </Reveal>
+              </div>
+              <div>
+                <Reveal as="p" className="zid-places-sub" delay={60}>
+                  Ziro is the first thing ZendID does. With your yes, the same palm proves your @name at a gate,
+                  a ballot or a sign-up. They learn it&rsquo;s really you, never your palm, your balance or your
+                  money.
+                </Reveal>
+                <Reveal delay={120}>
+                  <a href="/zendid" className="text-link z-parent-link">
+                    See ZendID →
+                  </a>
+                </Reveal>
+              </div>
             </div>
-            <Reveal className="z-parent-art" delay={100}>
-              <VerifySheet />
-            </Reveal>
+            <ol className="zid-places">
+              {BEYOND.map((p, i) => (
+                <Reveal key={p.where} as="li" className="zid-place-item" delay={i * 90}>
+                  <div className="zid-place-obj">{p.obj}</div>
+                  <p className="zid-place-where">{p.where}</p>
+                  <p className="zid-place-line">{p.line}</p>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -365,12 +425,15 @@ export default function ZiroPage() {
               <span id="final-title">The future of paying is in your hands.</span>
             </Reveal>
             <Reveal as="p" className="final-lede z-final-lede" delay={80}>
-              Get Zend now. The day Ziro switches on, setting up your palm takes a couple of minutes,
-              and your phone is already a till.
+              Get Zend now. The day Ziro switches on, setting up your palm takes a couple of minutes.
+              Your phone is already a till, and the same palm will prove your @name with ZendID.
             </Reveal>
             <Reveal className="final-actions" delay={140}>
               <a href={site.appUrl} className="pill pill-light">
                 Open Zend
+              </a>
+              <a href="/zendid" className="pill pill-ghost">
+                See ZendID
               </a>
               {site.playStoreUrl && (
                 <a href={site.playStoreUrl} className="pill pill-ghost">

@@ -725,6 +725,36 @@
   }
 }
 
+/* ── Your @name, then your hand (Ziro runs on ZendID) ─────────── */
+.z-name {
+  padding: clamp(64px, 8vw, 120px) 0 clamp(96px, 12vw, 180px);
+}
+.z-name-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.z-name-lede {
+  max-width: 40ch;
+}
+.z-name-list {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.z-name-note {
+  margin-top: 32px;
+  max-width: 44ch;
+}
+.z-name-art {
+  display: flex;
+  justify-content: center;
+}
+@media (max-width: 860px) {
+  .z-name-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Ziro as a ZendID application ─────────────────────────────── */
 a.z-parent {
   transition: color 0.2s;
@@ -735,21 +765,13 @@ a.z-parent:hover {
 .z-parent-band {
   padding: clamp(64px, 8vw, 120px) 0 clamp(96px, 12vw, 160px);
 }
-.z-parent-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(40px, 6vw, 96px);
-  align-items: center;
+.z-parent-head {
+  margin-top: 0;
+}
+.z-parent-head .kicker {
+  margin-bottom: 18px;
 }
 .z-parent-link {
-  margin-top: 28px;
-}
-.z-parent-art {
-  display: flex;
-  justify-content: center;
-}
-@media (max-width: 860px) {
-  .z-parent-grid {
-    grid-template-columns: 1fr;
-  }
+  display: inline-block;
+  margin-top: 20px;
 }

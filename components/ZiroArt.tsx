@@ -214,7 +214,7 @@ export function LimitsNote() {
       <span className="z-note-tape" />
       <p className="z-note-head">Priya&rsquo;s palm pay rules</p>
       <p className="z-note-line">
-        no PIN up to <strong>{formatMoney(15, "GBP")}</strong>
+        PIN above <strong>{formatMoney(15, "GBP")}</strong>
       </p>
       <p className="z-note-line">
         <strong>{formatMoney(80, "GBP")}</strong> a payment, tops
@@ -267,7 +267,7 @@ export function DayReceipt() {
     ["09:09", "Kwame A. · Accra", 450],
     ["09:11", "Amara N. · New York", 200],
   ];
-  const total = 9800;
+  const total = 12000;
   return (
     <div className="z-receipt-wrap" aria-hidden="true">
       <div className="receipt z-receipt">
@@ -287,7 +287,7 @@ export function DayReceipt() {
           <span>{kes(total)}</span>
         </p>
         <p className="z-receipt-fee">
-          <span>Ziro fee</span>
+          <span>Ziro fee · 0.1%</span>
           <span>{kes(total * 0.001)}</span>
         </p>
       </div>
