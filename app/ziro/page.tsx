@@ -17,6 +17,7 @@ import {
   TillDemo,
   Vault,
 } from "@/components/ZiroArt";
+import { VerifySheet } from "@/components/IdentityArt";
 import { site } from "@/lib/site";
 import "./ziro.css";
 
@@ -92,7 +93,7 @@ const HOW: { phrase: ReactNode; body: string; art: ReactNode }[] = [
 const PAYING = [
   ["Leave your phone behind.", "At the gym, out on a run, hands full or battery dead. Your palm is always with you."],
   ["Your palm travels with you.", "Ramen in Tokyo comes out of your Zend in euros, if euros are what you use. No card abroad, no exchange counter, no maths."],
-  ["Private at the counter.", "They see your first name. Never your balance, your full name or your username."],
+  ["Private at the counter.", "They see your first name, or the @name you chose to type. Never your balance or your money."],
   ["One tap to stop it.", "Pause it or delete it in seconds. Tap “Wasn't me” on any payment and palm pay pauses at once."],
 ] as const;
 
@@ -132,7 +133,7 @@ export default function ZiroPage() {
           <div className="hero-glow z-glow" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <p className="kicker">Ziro by Zend · Coming soon</p>
+              <a href="/zendid" className="kicker z-parent">Ziro · a ZendID app · Coming soon</a>
               <h1 id="hero-title" className="hero-title z-hero-title">
                 <span className="hero-line">Pay with</span>
                 <span className="hero-line hero-line-soft">
@@ -326,6 +327,32 @@ export default function ZiroPage() {
                 </Reveal>
               ))}
             </dl>
+          </div>
+        </section>
+
+        {/* ── Part of ZendID ── */}
+        <section className="z-parent-band" aria-labelledby="z-parent-title">
+          <div className="shell z-parent-grid">
+            <div>
+              <Reveal as="p" className="kicker">
+                Part of ZendID
+              </Reveal>
+              <Reveal as="h2" className="section-title">
+                <span id="z-parent-title">The same palm proves your @name.</span>
+              </Reveal>
+              <Reveal as="p" className="lede" delay={80}>
+                Ziro is ZendID at the counter. With your yes, the same palm proves your @name at a door, an event
+                gate or an app. They learn it&rsquo;s really you, never your palm or your money.
+              </Reveal>
+              <Reveal delay={140}>
+                <a href="/zendid" className="text-link z-parent-link">
+                  See ZendID →
+                </a>
+              </Reveal>
+            </div>
+            <Reveal className="z-parent-art" delay={100}>
+              <VerifySheet />
+            </Reveal>
           </div>
         </section>
 

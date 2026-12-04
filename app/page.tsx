@@ -10,7 +10,7 @@ import { Ribbons } from "@/components/Ribbons";
 import { Statement } from "@/components/Statement";
 import { WorksIn } from "@/components/WorksIn";
 import { ZendNote } from "@/components/ZendNote";
-import { ZiroTeaser } from "@/components/ZiroTeaser";
+import { ZendIDSection } from "@/components/ZendIDSection";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -22,6 +22,13 @@ export default function Home() {
           <div className="hero-glow" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
+              <a href="/zendid" className="hero-chip">
+                <span className="hero-chip-tag">Coming soon</span>
+                <span>
+                  <strong>ZendID</strong>
+                  <span className="hero-chip-long">: your @name, proven by your palm</span> →
+                </span>
+              </a>
               <h1 id="hero-title" className="hero-title">
                 <span className="hero-line">Cash that works</span>
                 <span className="hero-line hero-line-soft">
@@ -54,11 +61,11 @@ export default function Home() {
         <Ribbons />
         <Statement />
         <WorksIn />
+        <ZendIDSection />
         <Feed />
         <Borderless />
         <Network />
         <Promises />
-        <ZiroTeaser />
         <FinalCta />
       </main>
       <Footer />

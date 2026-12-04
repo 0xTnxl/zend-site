@@ -1,0 +1,196 @@
+/* ZendID page. The home page's layouts (hero, statement, promises, anywhere, final) with the
+   ZendID objects from components/IdentityArt.tsx. Flash colours only in the glow and underline. */
+
+.zid-glow {
+  background:
+    radial-gradient(closest-side at 30% 35%, rgba(255, 176, 32, 0.26), transparent),
+    radial-gradient(closest-side at 72% 38%, rgba(34, 211, 238, 0.22), transparent),
+    radial-gradient(closest-side at 52% 76%, rgba(255, 61, 127, 0.18), transparent),
+    radial-gradient(closest-side at 24% 74%, rgba(139, 92, 246, 0.18), transparent);
+}
+.zid-hero-title {
+  font-size: clamp(46px, 6.4vw, 96px);
+}
+
+.zid-statement-art {
+  justify-self: end;
+  width: min(320px, 70vw);
+}
+/* The seal, big and turning slowly, like a stamp on a passport page. */
+.zid-seal-big {
+  width: 100%;
+  animation: seal-turn 40s linear infinite;
+  filter: drop-shadow(0 20px 30px rgba(139, 92, 246, 0.18));
+}
+@keyframes seal-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.zid-steps {
+  list-style: none;
+  padding: 0;
+}
+.zid-step-n {
+  font-size: clamp(64px, 6vw, 96px);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  color: var(--faint);
+  margin-bottom: 18px;
+}
+.zid-steps .promise:nth-child(3) .zid-step-n {
+  background: linear-gradient(100deg, #ff3d7f, #ffb020 40%, #22b8d6 75%, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.zid-steps .promise:last-child .zid-step-n {
+  color: var(--positive);
+}
+.zid-step-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.zid-step-body {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+.zid-place .anywhere-phrase {
+  font-size: clamp(40px, 5vw, 76px);
+}
+.zid-place-link {
+  margin-top: 18px;
+}
+.zid-scene {
+  min-height: 300px;
+  align-items: center;
+}
+.zid-scene .obj {
+  transform: rotate(-3deg);
+}
+.zid-pair {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 330px;
+}
+.zid-pair .obj-welcome {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+.zid-pair .obj-ballot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  transform: rotate(4deg);
+}
+
+.zid-learn {
+  padding: clamp(96px, 12vw, 180px) 0;
+  text-align: center;
+}
+.zid-learn-line {
+  margin: 0 auto;
+  max-width: 16ch;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.zid-yes {
+  color: var(--positive);
+}
+.zid-soft-line {
+  font-weight: 300;
+}
+.zid-learn-sub {
+  margin: 28px auto 0;
+  max-width: 44ch;
+}
+.zid-learn .id-principles {
+  text-align: left;
+}
+
+.zid-care {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(96px, 12vw, 180px);
+}
+.zid-care .lede {
+  max-width: 48ch;
+}
+.zid-care-list {
+  margin-top: clamp(48px, 6vw, 88px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px);
+}
+.zid-care-list dt {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.zid-care-list dd {
+  margin-top: 14px;
+  max-width: 30ch;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.zid-final-hand {
+  position: absolute;
+  right: -6%;
+  bottom: -26%;
+  width: min(40vw, 440px);
+  opacity: 0.1;
+  z-index: -1;
+  transform: rotate(-14deg);
+}
+.zid-final-title {
+  max-width: 12ch;
+}
+.zid-final-lede {
+  max-width: 40ch;
+}
+
+@media (max-width: 960px) {
+  .zid-statement-art {
+    justify-self: center;
+    width: min(220px, 60vw);
+  }
+  .zid-pair {
+    height: 360px;
+  }
+  .zid-scene {
+    min-height: 0;
+  }
+}
+@media (max-width: 760px) {
+  .zid-care-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .zid-pair {
+    height: 400px;
+  }
+  .zid-pair .obj {
+    width: 220px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zid-seal-big {
+    animation: none;
+  }
+}

@@ -724,3 +724,32 @@
     transform: none;
   }
 }
+
+/* ── Ziro as a ZendID application ─────────────────────────────── */
+a.z-parent {
+  transition: color 0.2s;
+}
+a.z-parent:hover {
+  color: var(--ink);
+}
+.z-parent-band {
+  padding: clamp(64px, 8vw, 120px) 0 clamp(96px, 12vw, 160px);
+}
+.z-parent-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.z-parent-link {
+  margin-top: 28px;
+}
+.z-parent-art {
+  display: flex;
+  justify-content: center;
+}
+@media (max-width: 860px) {
+  .z-parent-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,7 +8,9 @@ import { WatchVideo } from "./LaunchVideo";
 /** `home` is where the logo goes: the top of this page on the home page, the home page elsewhere. */
 export function Header({ home = "#top" }: { home?: string }) {
   const [scrolled, setScrolled] = useState(false);
-  const onZiro = usePathname()?.replace(/\/$/, "").endsWith("/ziro") ?? false;
+  const path = usePathname()?.replace(/\/$/, "") ?? "";
+  // Ziro is a ZendID application, so its page lights up the ZendID link too.
+  const onZendID = path.endsWith("/zendid") || path.endsWith("/ziro");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -27,8 +29,8 @@ export function Header({ home = "#top" }: { home?: string }) {
         </a>
         <nav className="header-nav" aria-label="Main">
           <WatchVideo className="header-link" />
-          <a href="/ziro" className="header-link" aria-current={onZiro ? "page" : undefined}>
-            Ziro
+          <a href="/zendid" className="header-link" aria-current={onZendID ? "page" : undefined}>
+            ZendID
           </a>
           <a href={site.developersUrl} className="header-link">Build on Zend</a>
           <a href={site.appUrl} className="pill pill-ink pill-sm">
