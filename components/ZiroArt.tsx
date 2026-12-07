@@ -9,8 +9,6 @@ import { Avatar } from "./Avatar";
 // Like the home page, Ziro has no home country: every scene is somewhere else, every amount
 // is in that place's (or that person's) own currency, from lib/money's example rates.
 
-/** The six colours the till flashes, as a real challenge would. */
-export const FLASH = ["#ffffff", "#ff3d7f", "#22d3ee", "#b6f03c", "#ffb020", "#8b5cf6"];
 
 /**
  * The hero scene: Léa, from Lisbon, pays for ramen in Tokyo with her palm. The shop is
@@ -75,8 +73,8 @@ export function Hand({ className = "", lines = true }: { className?: string; lin
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"];
 
 /**
- * The merchant's phone, turned to face you, taking one payment on a loop: the amount, the
- * palm, the colour flash, Paid. It rests on the palm screen.
+ * The merchant's phone taking one payment on a loop: the amount, either palm, the ZendID PIN,
+ * Paid. It rests on the palm screen. (No colour flash: shops always ask for the PIN.)
  */
 export function TillDemo() {
   const { business, amount } = DEMO;
@@ -108,11 +106,23 @@ export function TillDemo() {
           <span className="z-progress">
             <span />
           </span>
-          <p className="z-scr-guide">Hold your palm up to the screen</p>
+          <p className="z-scr-guide">Hold up either palm</p>
         </div>
 
-        <div className="z-scr z-scr-flash">
-          <p>Hold still</p>
+        <div className="z-scr z-scr-pin">
+          <p className="z-pin-hi">Hi Léa?</p>
+          <p className="z-pin-ask">Enter your ZendID PIN</p>
+          <p className="z-pin-dots">
+            <span />
+            <span />
+            <span />
+            <span />
+          </p>
+          <div className="z-keys z-pin-keys">
+            {KEYS.map((k, i) => (
+              <span key={i}>{k}</span>
+            ))}
+          </div>
         </div>
 
         <div className="z-scr z-scr-paid">
@@ -130,7 +140,7 @@ export function TillDemo() {
       <p className="z-till-landed">
         <Avatar person={people.lea} size={28} />
         <span>
-          <strong>Léa</strong> paid {DEMO.theirs} with her palm
+          <strong>Léa</strong> paid {DEMO.theirs} with her palm and PIN
         </span>
       </p>
     </div>
@@ -154,18 +164,24 @@ export function PatternScene() {
   );
 }
 
-/** A fan of paint chips in the flash colours: picked fresh for every payment. */
-export function PaintChips() {
-  const chips = FLASH.slice(1);
+/** A card-machine-style PIN pad on a sticky note: four numbers only you know. */
+export function PinNote() {
   return (
-    <div className="z-chips" aria-hidden="true">
-      {chips.map((c, i) => (
-        <span key={c} className="z-chip" style={{ ["--c" as string]: c, ["--i" as string]: i - 2 }}>
-          <span className="z-chip-swatch" />
-          <span className="z-chip-line" />
-          <span className="z-chip-line z-chip-line-short" />
-        </span>
-      ))}
+    <div className="z-note z-pin-note" aria-hidden="true">
+      <span className="z-note-tape" />
+      <p className="z-note-head">Your ZendID PIN</p>
+      <p className="z-pin-dots z-pin-dots-ink">
+        <span />
+        <span />
+        <span />
+        <span />
+      </p>
+      <div className="z-keys z-pin-note-keys">
+        {KEYS.map((k, i) => (
+          <span key={i}>{k}</span>
+        ))}
+      </div>
+      <p className="z-note-line">Three wrong tries and ZendID pauses.</p>
     </div>
   );
 }
@@ -212,10 +228,7 @@ export function LimitsNote() {
   return (
     <div className="z-note" aria-hidden="true">
       <span className="z-note-tape" />
-      <p className="z-note-head">Priya&rsquo;s palm pay rules</p>
-      <p className="z-note-line">
-        PIN above <strong>{formatMoney(15, "GBP")}</strong>
-      </p>
+      <p className="z-note-head">Priya&rsquo;s ZendID limits</p>
       <p className="z-note-line">
         <strong>{formatMoney(80, "GBP")}</strong> a payment, tops
       </p>
@@ -249,7 +262,7 @@ export function Shredded() {
           />
         ))}
       </div>
-      <p className="z-tag">Palm pay turned off · gone</p>
+      <p className="z-tag">ZendID turned off · gone</p>
     </div>
   );
 }
@@ -287,7 +300,7 @@ export function DayReceipt() {
           <span>{kes(total)}</span>
         </p>
         <p className="z-receipt-fee">
-          <span>Ziro fee · 0.1%</span>
+          <span>Ziro fee</span>
           <span>{kes(total * 0.001)}</span>
         </p>
       </div>

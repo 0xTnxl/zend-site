@@ -23,10 +23,10 @@ export default function Home() {
           <div className="shell hero-grid">
             <div className="hero-copy">
               <a href="/zendid" className="hero-chip">
-                <span className="hero-chip-tag">Coming soon</span>
+                <span className="hero-chip-tag">New</span>
                 <span>
                   <strong>ZendID</strong>
-                  <span className="hero-chip-long">: your @name, proven by your palm</span> →
+                  <span className="hero-chip-long">: pay with your palm, leave the cards at home</span> →
                 </span>
               </a>
               <h1 id="hero-title" className="hero-title">

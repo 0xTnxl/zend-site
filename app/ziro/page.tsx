@@ -11,8 +11,8 @@ import {
   Hand,
   LimitsNote,
   PaidNotice,
-  PaintChips,
   PatternScene,
+  PinNote,
   Shredded,
   TillDemo,
   Vault,
@@ -21,20 +21,16 @@ import { PalmScan, PLACES as ZENDID_PLACES } from "@/components/IdentityArt";
 import { site } from "@/lib/site";
 import "./ziro.css";
 
-// Ziro is ZendID at the counter: palm pay for merchants, the first ZendID application. It isn't
-// live yet. This page sells the idea; every claim on it is how Ziro is built to work
-// (.kiro/specs/ziro-palm-pay, ziro/enclave). Two ways to pay, as the till does them:
-// - palm alone: matched inside the sealed vault among people with palm pay, only when they pay;
-// - @name first (customer_tag, src/ziro/charges.rs): both palms checked 1:1 against that one
-//   person (matching.rs `verify`). Needs the front-camera flash (routes.rs); repeated wrong palms
-//   pause paying with that @name and tell its owner (src/ziro/enclave_link.rs).
-// The colour flash only happens on the front camera; the back camera always asks for the PIN.
-// Copy follows .kiro/steering/user-facing-language.md and docs/marketing/04-zendid.md.
+// Ziro is ZendID at the counter, rolling out. One way to pay, as the till does it
+// (ziro_till.dart, ziro/enclave): the shop types the amount, the customer holds up either palm
+// to any camera (back or front), the palm is matched inside the sealed matching system, the till
+// may greet them by first name, and the ZendID PIN says yes. No typed @name, no colour flash.
+// Copy follows docs/marketing/zendid-truth-2026-12.md and .kiro/steering/user-facing-language.md.
 // Same design language as the home page: paper, type, drawn objects, no boxes.
 
 const title = "Ziro · ZendID at the counter · Pay with your palm";
 const description =
-  "Ziro is ZendID at the counter. No phone, no card, no cash: hold up your hand and it's paid, straight from your Zend. Any phone becomes a till. Coming soon.";
+  "Ziro is ZendID at the counter. Hold up either palm, enter your ZendID PIN, and it's paid straight from your Zend. No card, no phone, no cash. Any phone becomes a till.";
 
 export const metadata: Metadata = {
   title,
@@ -63,46 +59,46 @@ const STATEMENT =
   "Every day you pay for something in person. Lunch, a ride, a haircut. And every time, you reach for something: a card, some cash, a phone that won’t unlock. With Ziro you reach for nothing. Your hand is already there.";
 
 const STEPS = [
-  { title: "They type the amount.", body: "On any phone with Zend. Then they turn it around to face you." },
-  { title: "You show your palm.", body: "About a hand's length from the screen. No app to open, nothing to unlock." },
-  { title: "The screen flashes colour.", body: "On the front camera, a quick burst of light that only a real, living hand can answer." },
+  { title: "They type the amount.", body: "On any phone with Zend, or in a browser." },
+  { title: "You hold up either palm.", body: "They point the camera at your hand, or turn the screen to you. Nothing to open, nothing to unlock." },
+  { title: "You enter your ZendID PIN.", body: "The till may greet you by first name. Four numbers, and that's you saying yes." },
   { title: "Paid.", body: "The money lands in their Zend. You get a notification, with a “Wasn’t me” button." },
 ];
 
-// The two ways to pay at a Ziro till. Same palm, same vault; the @name narrows it to you.
+// Ziro runs on ZendID: set up once, then either palm and the PIN.
 const WAYS = [
-  ["Just your palm.", "Hold it up and it's paid. It's matched inside the sealed vault, only at the moment you pay and only among people who turned on palm pay. The shop sees your first name."],
-  ["Your @name, then both palms.", "Type your @name at the till and show both palms. Each has to match you, and only you, so the shop knows it's really you. They see the @name you typed."],
-  ["The wrong palm gets nowhere.", "If someone else's palm keeps failing your @name, paying with your @name pauses and you're told."],
+  ["Set up once.", "In the Zend app, Settings → ZendID: a quick selfie, your palms, a ZendID PIN and your limits. About two minutes."],
+  ["Either palm.", "Left or right, whichever hand is free. It's matched inside Zend's sealed matching system, only at the moment you pay."],
+  ["Your PIN says yes.", "A palm alone never pays at a shop. Three wrong PINs and ZendID pauses."],
 ] as const;
 
 // ZendID beyond the counter: the sealed objects from the ZendID page.
-const BEYOND = ZENDID_PLACES.filter((p) => ["At the gate", "At the polls", "At sign-up"].includes(p.where));
+const BEYOND = ZENDID_PLACES.filter((p) => p.where !== "At the counter");
 
 const HOW: { phrase: ReactNode; body: string; art: ReactNode }[] = [
   {
     phrase: "a pattern, not a picture.",
-    body: "The phone finds the lines and creases of your palm and turns them into numbers. The picture never leaves the phone, and it's thrown away the moment it's read.",
+    body: "The lines and creases of your palm become numbers. Pictures of your palm are only read on a phone or inside Zend's sealed matching system, and never kept.",
     art: <PatternScene />,
   },
   {
-    phrase: "a flash only skin can answer.",
-    body: "On the front camera, the till lights your palm with colours picked fresh for every payment. Living skin reflects them back in a way a photo, a screen or a recording can't fake in time.",
-    art: <PaintChips />,
+    phrase: "a yes only you can give.",
+    body: "Your palm finds you; your ZendID PIN says yes. The number pad shuffles every time, and three wrong tries pause ZendID.",
+    art: <PinNote />,
   },
   {
     phrase: "a vault nobody can open.",
-    body: "Your pattern is locked twice and only ever unlocked inside sealed hardware that nobody can open, not even Zend. What runs inside is public, and it's checked before it's allowed to switch on.",
+    body: "Your palm details are locked and only ever unlocked inside Zend's sealed matching system, which nobody can open. Its code is checked before it's allowed to run.",
     art: <Vault />,
   },
   {
     phrase: "limits only you can change.",
-    body: "You choose how much can go with just your palm, and the most per payment and per day. No shop, no hacker and no one at Zend can raise them. Above your limit, it asks for your Ziro PIN.",
+    body: "You choose the most per payment and per day. No shop and no hacker can raise them, and nothing above them ever goes through.",
     art: <LimitsNote />,
   },
   {
     phrase: "delete means gone.",
-    body: "Every palm pattern has its own lock, and only one. Turn off palm pay and that lock is destroyed. Any copy left anywhere becomes unreadable noise.",
+    body: "Every palm pattern has its own lock, and only one. Turn off ZendID and that lock is destroyed. Any copy left anywhere becomes unreadable noise.",
     art: <Shredded />,
   },
 ];
@@ -110,21 +106,21 @@ const HOW: { phrase: ReactNode; body: string; art: ReactNode }[] = [
 const PAYING = [
   ["Leave your phone behind.", "At the gym, out on a run, hands full or battery dead. Your palm is always with you."],
   ["Your palm travels with you.", "Ramen in Tokyo comes out of your Zend in euros, if euros are what you use. No card abroad, no exchange counter, no maths."],
-  ["Private at the counter.", "They see your first name, or the @name you chose to type. Never your balance or your money."],
-  ["One tap to stop it.", "Pause it or delete it in seconds. Tap “Wasn't me” on any payment and palm pay pauses at once."],
+  ["Private at the counter.", "They see your first name. Never your balance or your money."],
+  ["One tap to stop it.", "Pause it or delete it in seconds. Tap “Wasn't me” on any payment and ZendID pauses at once."],
 ] as const;
 
 const SELLING = [
-  ["Your phone is the till.", "No card machine to buy, rent or charge. Open Ziro in Zend, type the amount, turn it around."],
+  ["Your phone is the till.", "No card machine to buy, rent or charge. Open Ziro in Zend, type the amount, point the camera at their palm."],
   ["Money lands in your Zend.", "The moment it says Paid, it's yours. No waiting days for a payout."],
   ["Customers from anywhere.", "A visitor from Lisbon pays your stall in Nairobi with their palm. They spend euros, you get shillings."],
-  ["One small Ziro fee: 0.1%.", "That's 0.1% of each payment, and nothing monthly. Refunds are one tap from your Zend."],
+  ["One small Ziro fee.", "A small fee on each payment, and nothing monthly. Refunds are one tap from your Zend."],
 ] as const;
 
 const BAR = [
-  { big: "1 in 100,000", body: "The most often Ziro may mistake one person for another." },
-  { big: "Every skin tone", body: "Measured group by group. If any falls short, Ziro waits." },
-  { big: "Every light", body: "Bright sun, dim canteens, old phones and new ones." },
+  { big: "Palm and PIN", body: "A palm alone never pays at a shop. Your ZendID PIN has to say yes too." },
+  { big: "Every skin tone", body: "Built and tested for every hand, in bright sun and dim canteens, on old phones and new ones." },
+  { big: "Your limits", body: "Nothing goes through above the most you set per payment and per day." },
 ];
 
 function Track({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
@@ -150,7 +146,7 @@ export default function ZiroPage() {
           <div className="hero-glow z-glow" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <a href="/zendid" className="kicker z-parent">Ziro · ZendID at the counter · Coming soon</a>
+              <a href="/zendid" className="kicker z-parent">Ziro · ZendID at the counter · Rolling out</a>
               <h1 id="hero-title" className="hero-title z-hero-title">
                 <span className="hero-line">Pay with</span>
                 <span className="hero-line hero-line-soft">
@@ -171,8 +167,8 @@ export default function ZiroPage() {
                 </span>
               </h1>
               <p className="hero-lede">
-                No phone, no card, no cash. Hold up your hand and it&rsquo;s paid, straight from your
-                Zend. Any phone becomes a till.
+                Hold up either palm, enter your ZendID PIN, and it&rsquo;s paid straight from your Zend.
+                No card, no phone, no cash. Any phone becomes a till.
               </p>
               <div className="hero-actions">
                 <a href={site.appUrl} className="pill pill-ink">
@@ -217,7 +213,7 @@ export default function ZiroPage() {
         <section className="promises" aria-labelledby="z-steps-title">
           <div className="shell">
             <Reveal as="h2" className="section-title">
-              <span id="z-steps-title">Hold up your hand. That&rsquo;s the checkout.</span>
+              <span id="z-steps-title">Your palm. Your PIN. That&rsquo;s the checkout.</span>
             </Reveal>
             <ol className="promise-list z-steps">
               {STEPS.map((s, i) => (
@@ -229,13 +225,12 @@ export default function ZiroPage() {
               ))}
             </ol>
             <Reveal as="p" className="footnote z-steps-note">
-              A bigger amount, a till using its back camera, or something looks unusual? It asks for
-              your 4-digit Ziro PIN, on a number pad that shuffles every time.
+              The PIN pad shuffles every time, so nobody can learn your PIN from where you tap.
             </Reveal>
           </div>
         </section>
 
-        {/* ── Your @name (ZendID at the counter) ── */}
+        {/* ── Runs on ZendID ── */}
         <section className="z-name" aria-labelledby="z-name-title">
           <div className="shell z-name-grid">
             <div>
@@ -243,11 +238,11 @@ export default function ZiroPage() {
                 Ziro runs on ZendID
               </Reveal>
               <Reveal as="h2" className="section-title">
-                <span id="z-name-title">Your @name, then your hand.</span>
+                <span id="z-name-title">Your palm finds you. Your PIN says yes.</span>
               </Reveal>
               <Reveal as="p" className="lede z-name-lede" delay={80}>
-                Pay with your palm on its own, or type your @name first. Then your palm only has to match
-                you, not everyone on Zend.
+                Set up ZendID once in Zend, and every Ziro till knows your hand. Nothing to carry, nothing to
+                type but four numbers.
               </Reveal>
               <dl className="z-side-list z-name-list">
                 {WAYS.map(([t, b], i) => (
@@ -257,9 +252,6 @@ export default function ZiroPage() {
                   </Reveal>
                 ))}
               </dl>
-              <Reveal as="p" className="footnote z-name-note" delay={120}>
-                Paying with your @name uses the colour flash, so the till has to use its front camera.
-              </Reveal>
             </div>
             <Reveal className="z-name-art" delay={100}>
               <PalmScan id="scan-ziro" />
@@ -358,15 +350,14 @@ export default function ZiroPage() {
         <section className="z-gate" aria-labelledby="z-gate-title">
           <div className="shell">
             <Reveal as="p" className="kicker">
-              Before it switches on
+              Built to protect you
             </Reveal>
             <Reveal as="h2" className="section-title">
               <span id="z-gate-title">Built for every hand, or not at all.</span>
             </Reveal>
             <Reveal as="p" className="lede" delay={80}>
-              Ziro won&rsquo;t take a single real payment until it clears the bar. It has to tell people
-              apart, catch photos and screens, and work just as well for everyone. It&rsquo;s trained
-              with people who chose to help, and nobody else.
+              Ziro has to tell people apart and work just as well for everyone. It&rsquo;s trained with
+              people who chose to help, and nobody else.
             </Reveal>
             <dl className="z-bar">
               {BAR.map((b, i) => (
@@ -393,9 +384,8 @@ export default function ZiroPage() {
               </div>
               <div>
                 <Reveal as="p" className="zid-places-sub" delay={60}>
-                  Ziro is the first thing ZendID does. With your yes, the same palm proves your @name at a gate,
-                  a ballot or a sign-up. They learn it&rsquo;s really you, never your palm, your balance or your
-                  money.
+                  Ziro is the first thing ZendID does. Soon the same palm will confirm it&rsquo;s you on your own
+                  phone and in other apps. They&rsquo;ll get a yes, never your palm, your balance or your money.
                 </Reveal>
                 <Reveal delay={120}>
                   <a href="/zendid" className="text-link z-parent-link">
@@ -425,8 +415,8 @@ export default function ZiroPage() {
               <span id="final-title">The future of paying is in your hands.</span>
             </Reveal>
             <Reveal as="p" className="final-lede z-final-lede" delay={80}>
-              Get Zend now. The day Ziro switches on, setting up your palm takes a couple of minutes.
-              Your phone is already a till, and the same palm will prove your @name with ZendID.
+              Set up ZendID in Zend in about two minutes, and pay with your palm wherever you see Ziro.
+              Selling? Your phone is already a till.
             </Reveal>
             <Reveal className="final-actions" delay={140}>
               <a href={site.appUrl} className="pill pill-light">

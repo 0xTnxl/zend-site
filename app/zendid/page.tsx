@@ -7,7 +7,6 @@ import {
   PalmScan,
   PalmSeal,
   Principles,
-  SealedBallot,
   SealedReceipt,
   SealedTicket,
   SealedWelcome,
@@ -21,16 +20,15 @@ import { Hand } from "@/components/ZiroArt";
 import { site } from "@/lib/site";
 import "./zendid.css";
 
-// ZendID isn't live. It describes how it works: the person gives their @name and their palm is
-// checked 1:1 against that one person (as Ziro's tag check, ziro/enclave/src/matching.rs). Apps
-// learn the @name and a yes, never the palm or money. Three failed palms against one @name pause
-// its checks and tell the person (src/ziro/enclave_link.rs). "One person, one account" is gated
-// and only ever "later".
-// Copy follows .kiro/steering/user-facing-language.md.
+// ZendID as it works now (docs/marketing/zendid-truth-2026-12.md, .kiro/specs/zendid Revision 2):
+// set up once in Zend (selfie check, palms, ZendID PIN, limits). LIVE: the real-person check and
+// paying at shops with either palm + ZendID PIN (Ziro). COMING: one palm on your own phone,
+// "Continue with ZendID" for apps, "your ID was checked". No @names (an @name is public), no
+// colour flash, no uniqueness claims. Copy follows .kiro/steering/user-facing-language.md.
 
-const title = "ZendID by Zend · Your @name, proven by your palm";
+const title = "ZendID by Zend · Leave the cards at home";
 const description =
-  "Give an app your @name and your palm proves it's yours. The app learns it's really you, never your palm, your balance or your money. Coming soon.";
+  "Set up ZendID once in Zend. Pay at shops with your palm and your ZendID PIN, and show you're a real person without handing over who you are.";
 
 export const metadata: Metadata = {
   title,
@@ -41,49 +39,45 @@ export const metadata: Metadata = {
 };
 
 const STATEMENT =
-  "Online, nobody can tell a person from a bot. Bots vote, bots queue for tickets, bots sign up a thousand times. The old fix was to hand over your name, your ID card, your face. ZendID asks for none of it. Your @name says who you are, your palm proves it, and nothing else changes hands.";
+  "You carry a card to prove it's you at the till, and hand over your name and your ID to prove it's you online. ZendID needs neither. Your palm is always with you, it's checked live when you hold it up, and nothing else changes hands.";
 
+// Setting up, once, in the Zend app (Settings → ZendID). LIVE.
 const STEPS = [
-  { title: "An app asks.", body: "A vote, a ticket drop, a sign-up. It sends you to Zend to check it's really you." },
-  { title: "You give your @name.", body: "In your own Zend app you see exactly what they'll learn: your @name, and that it's really you." },
-  { title: "You hold up your palm.", body: "A quick flash of colour on your palm, then your Ziro PIN. That's you saying yes." },
-  { title: "They get a yes.", body: "The app knows it's really you. It never sees your palm, your balance or your money." },
+  { title: "A quick selfie.", body: "A short check that you're a real person. No ID card needed." },
+  { title: "Your palms.", body: "Left and right, held up to your phone's camera. After this, either one works." },
+  { title: "A ZendID PIN.", body: "Four numbers only you know. At a shop, it's how you say yes." },
+  { title: "Your limits.", body: "The most per payment and per day. Nobody else can raise them." },
 ];
 
 const PLACES: { phrase: string; body: string; art: ReactNode; link?: { href: string; label: string } }[] = [
   {
     phrase: "the counter.",
-    body: "Ziro is ZendID at the till. Hold up your hand and it's paid from your Zend. Type your @name first and your palm only has to match you, not everyone. No phone, no card, no cash.",
+    body: "Ziro is ZendID at the till. Hold up either palm, enter your ZendID PIN, and it's paid from your Zend. No card, no phone, no cash. Rolling out now.",
     art: <SealedReceipt />,
     link: { href: "/ziro", label: "See Ziro →" },
   },
   {
-    phrase: "the door.",
-    body: "A concert gate, a gym, a campus hall. Give your @name, hold up your hand, and it knows the ticket or the membership is really yours. Nobody can walk in as you.",
+    phrase: "the door. Soon.",
+    body: "A concert gate, a gym, a campus hall. Hold up your hand and it knows the ticket or the membership is really yours.",
     art: <SealedTicket />,
   },
   {
-    phrase: "any app.",
-    body: "Sign up, vote, get the drop. Apps know the @name in front of them belongs to the person using it, not a bot and not someone pretending.",
-    art: (
-      <div className="zid-pair">
-        <SealedWelcome />
-        <SealedBallot />
-      </div>
-    ),
+    phrase: "your own phone. Soon.",
+    body: "Pay a shop's code, or confirm it's you in another app: hold one palm to your phone's camera. Small amounts won't need your PIN, because a stranger would need your phone too.",
+    art: <SealedWelcome />,
   },
   {
-    phrase: "the next thing someone builds.",
-    body: "Builders on Zend will be able to ask the question the internet never could: is this really @them? One answer, backed by a palm.",
-    art: <VerifySheet app="Your app" tag="you" />,
+    phrase: "the next thing someone builds. Soon.",
+    body: "“Continue with ZendID.” An app asks, you hold up one palm on your own phone, and the app gets a yes and a code that only works for it.",
+    art: <VerifySheet app="Your app" />,
     link: { href: site.developersUrl, label: "Build on Zend →" },
   },
 ];
 
 const CARE = [
-  { big: "Its own switch", body: "Off until you turn it on, separate from paying with your palm. Turn it off and every check is declined." },
-  { big: "The wrong palm gets nowhere", body: "If a palm doesn't match your @name three times, checks with your @name pause for half an hour and you're told." },
-  { big: "Later: counted once", body: "Once it's proven at scale, ZendID will also be able to say a person hasn't been counted twice. Not before." },
+  { big: "Off means gone", body: "Turn ZendID off and your palm details are destroyed. Leftover copies can't be read." },
+  { big: "Three wrong PINs and it pauses", body: "Three wrong ZendID PINs pause it, and so does “Wasn't me” on any payment." },
+  { big: "Your ID, only if you choose", body: "Soon ZendID will be able to say your ID was checked, sharing only what you pick, like your country or that you're over 18." },
 ];
 
 export default function ZendIDPage() {
@@ -96,20 +90,19 @@ export default function ZendIDPage() {
           <div className="hero-glow zid-glow" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <p className="kicker">ZendID by Zend · Coming soon</p>
+              <p className="kicker">ZendID by Zend · Rolling out</p>
               <h1 id="hero-title" className="hero-title zid-hero-title">
-                <span className="hero-line">Your @name.</span>
+                <span className="hero-line">Leave the cards</span>
                 <span className="hero-line hero-line-soft">
-                  Proven by your{" "}
                   <span className="hero-any">
-                    palm.
+                    at home.
                     <FlashSwoosh id="zid-hero-ink" />
                   </span>
                 </span>
               </h1>
               <p className="hero-lede">
-                Online, anyone can claim to be anyone. Give an app your @name and your palm proves it&rsquo;s
-                yours. The app learns it&rsquo;s really you. Never your palm, your balance or your money.
+                Set up ZendID once in Zend. Then pay at shops with your palm and your ZendID PIN, and show
+                you&rsquo;re a real person without handing over who you are.
               </p>
               <div className="hero-actions">
                 <a href={site.appUrl} className="pill pill-ink">
@@ -119,7 +112,7 @@ export default function ZendIDPage() {
                   See how it works
                 </a>
               </div>
-              <p className="hero-note">Free for people. You choose who checks, every time.</p>
+              <p className="hero-note">Set it up in about two minutes. You choose who checks, every time.</p>
             </div>
             <div className="hero-visual">
               <PalmScan id="scan-hero" />
@@ -132,7 +125,7 @@ export default function ZendIDPage() {
           <div className="shell statement-grid">
             <LitWords text={STATEMENT} />
             <Reveal className="zid-statement-art">
-              <PalmSeal id="seal-statement" tag="you" className="zid-seal-big" />
+              <PalmSeal id="seal-statement" className="zid-seal-big" />
             </Reveal>
           </div>
         </section>
@@ -141,7 +134,7 @@ export default function ZendIDPage() {
         <section id="how" className="promises" aria-labelledby="zid-how-title">
           <div className="shell">
             <Reveal as="h2" className="section-title">
-              <span id="zid-how-title">Four steps. Your @name, then your hand.</span>
+              <span id="zid-how-title">Set it up once. Then just your hand.</span>
             </Reveal>
             <ol className="promise-list zid-steps">
               {STEPS.map((s, i) => (
@@ -163,7 +156,7 @@ export default function ZendIDPage() {
               <h2 id="zid-where-title" className="anywhere-title">
                 ZendID works at
               </h2>
-              <p className="anywhere-hint">…anywhere you need to prove it&rsquo;s you.</p>
+              <p className="anywhere-hint">&hellip;the counter today, and more places soon.</p>
             </div>
             <ol className="anywhere-list">
               {PLACES.map((p) => (
@@ -197,8 +190,9 @@ export default function ZendIDPage() {
               </span>
             </Reveal>
             <Reveal as="p" className="lede zid-learn-sub" delay={80}>
-              Apps get the @name you gave and a yes. Not your palm, your face, your balance or your money. Photos
-              of your palm never leave your phone, and the pattern is only read inside sealed hardware.
+              Apps get a yes and a code that only works for them. Not your palm, your name, your balance or your
+              money. Pictures of your palm are only read on your phone or inside Zend&rsquo;s sealed matching
+              system, and never kept.
             </Reveal>
             <Reveal delay={120}>
               <Principles />
@@ -210,15 +204,14 @@ export default function ZendIDPage() {
         <section className="zid-care" aria-labelledby="zid-care-title">
           <div className="shell">
             <Reveal as="p" className="kicker">
-              Before it switches on
+              Built to protect you
             </Reveal>
             <Reveal as="h2" className="section-title">
               <span id="zid-care-title">Prove it&rsquo;s you, without giving yourself away.</span>
             </Reveal>
             <Reveal as="p" className="lede" delay={80}>
-              ZendID uses the same palm, the same sealed vault and the same bar as Ziro: it has to work equally
-              well for every skin tone, in every kind of light, on every kind of phone, before it takes a single
-              real check.
+              Your palm finds you, and at a shop your ZendID PIN says yes. A palm alone never pays at a
+              shop, and every check needs you there, holding up your hand.
             </Reveal>
             <dl className="zid-care-list">
               {CARE.map((c, i) => (
@@ -237,11 +230,11 @@ export default function ZendIDPage() {
           <Hand className="zid-final-hand" lines={false} />
           <div className="shell final-inner">
             <Reveal as="h2" className="final-title zid-final-title">
-              <span id="final-title">The internet, with people in it.</span>
+              <span id="final-title">Your hand is already there.</span>
             </Reveal>
             <Reveal as="p" className="final-lede zid-final-lede" delay={80}>
-              ZendID is coming to Zend. Get Zend now, and when it switches on, setting up your palm takes a couple
-              of minutes. The same palm pays with Ziro.
+              Open Zend, go to Settings &rarr; ZendID, and set it up in about two minutes. Then pay with your
+              palm wherever you see Ziro.
             </Reveal>
             <Reveal className="final-actions" delay={140}>
               <a href={site.appUrl} className="pill pill-light">

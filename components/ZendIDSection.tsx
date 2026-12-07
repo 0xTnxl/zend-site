@@ -2,9 +2,9 @@ import { FlashSwoosh, PalmScan, PLACES, Principles } from "./IdentityArt";
 import { Reveal } from "./Reveal";
 
 /**
- * ZendID on the home page: your @name, proven by your palm. The seal lands on the things that
- * are yours: a receipt (Ziro, paying at the counter), a ticket, a ballot, an account, a pass, a
- * parcel. Nothing here is live; the copy says "coming soon".
+ * ZendID on the home page: leave the cards at home. Set up once; pay at shops with either palm and
+ * the ZendID PIN (Ziro, rolling out). The seal lands on things that are yours: the receipt is
+ * live, the rest say "soon". Truth: docs/marketing/zendid-truth-2026-12.md.
  */
 export function ZendIDSection() {
   return (
@@ -12,24 +12,22 @@ export function ZendIDSection() {
       <div className="shell zid-grid">
         <div className="zid-copy">
           <Reveal as="p" className="kicker">
-            ZendID · Coming soon
+            ZendID · Rolling out
           </Reveal>
           <Reveal as="h2" className="zid-title">
             <span id="zid-title">
-              Your @name.{" "}
+              Leave the cards{" "}
               <span className="zid-soft-line">
-                Proven by your{" "}
                 <span className="zid-soft">
-                  palm.
+                  at home.
                   <FlashSwoosh id="zid-home-ink" />
                 </span>
               </span>
             </span>
           </Reveal>
           <Reveal as="p" className="lede" delay={80}>
-            Online, anyone can claim to be anyone. With ZendID, you give an app your @name and your palm
-            proves it&rsquo;s yours. The app learns it&rsquo;s really you. Never your palm, your balance or
-            your money.
+            Set up ZendID once in Zend. At the shop, hold up either palm and enter your ZendID PIN. It&rsquo;s
+            paid from your Zend, in your currency. No card, no phone, no cash.
           </Reveal>
           <Reveal className="zid-actions" delay={140}>
             <a href="/zendid" className="text-link">
@@ -45,11 +43,11 @@ export function ZendIDSection() {
       <div className="shell">
         <div className="zid-places-head">
           <Reveal as="h3" className="zid-places-title">
-            A ticket knows who&rsquo;s holding it. ZendID knows whose it is.
+            Your palm finds you. Your PIN says yes.
           </Reveal>
           <Reveal as="p" className="zid-places-sub" delay={60}>
-            Anything that should only work for you, sealed with your palm. Ziro, paying at the counter, is the
-            first.
+            Ziro, paying at the counter, is live and rolling out. Your own phone and other apps are next, and they
+            never see your palm, your balance or your money.
           </Reveal>
         </div>
         <ol className="zid-places">
