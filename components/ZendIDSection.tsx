@@ -3,8 +3,8 @@ import { Reveal } from "./Reveal";
 
 /**
  * ZendID on the home page: leave the cards at home. Set up once; pay at shops with either palm and
- * the ZendID PIN (Ziro, rolling out). The seal lands on things that are yours: the receipt is
- * live, the rest say "soon". Truth: docs/marketing/zendid-truth-2026-12.md.
+ * the ZendID PIN, or scan the till's code and use one palm on your own phone (Ziro, EARLY ACCESS).
+ * The seal lands on things that are yours: the receipt is early access, the rest say "soon". Truth: docs/marketing/zendid-truth-2026-12.md.
  */
 export function ZendIDSection() {
   return (
@@ -12,7 +12,7 @@ export function ZendIDSection() {
       <div className="shell zid-grid">
         <div className="zid-copy">
           <Reveal as="p" className="kicker">
-            ZendID · Rolling out
+            ZendID · New
           </Reveal>
           <Reveal as="h2" className="zid-title">
             <span id="zid-title">
@@ -26,8 +26,8 @@ export function ZendIDSection() {
             </span>
           </Reveal>
           <Reveal as="p" className="lede" delay={80}>
-            Set up ZendID once in Zend. At the shop, hold up either palm and enter your ZendID PIN. It&rsquo;s
-            paid from your Zend, in your currency. No card, no phone, no cash.
+            Set up ZendID once in Zend. At the till, hold up your palm. Or scan the till&rsquo;s code and use
+            your palm on your phone. Then your ZendID PIN, and it&rsquo;s paid from your Zend, in your currency.
           </Reveal>
           <Reveal className="zid-actions" delay={140}>
             <a href="/zendid" className="text-link">
@@ -46,8 +46,8 @@ export function ZendIDSection() {
             Your palm finds you. Your PIN says yes.
           </Reveal>
           <Reveal as="p" className="zid-places-sub" delay={60}>
-            Ziro, paying at the counter, is live and rolling out. Your own phone and other apps are next, and they
-            never see your palm, your balance or your money.
+            Ziro, paying at shops, is in early access, at the till and from your own phone. Other apps are
+            next, and they&rsquo;ll never see your palm, your balance or your money.
           </Reveal>
         </div>
         <ol className="zid-places">

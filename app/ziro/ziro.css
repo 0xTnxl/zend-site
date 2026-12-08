@@ -338,8 +338,14 @@
   font-size: 16px;
   text-wrap: pretty;
 }
-.z-steps-note {
+.z-own {
   margin-top: clamp(40px, 5vw, 64px);
+  max-width: 56ch;
+  padding-left: 18px;
+  border-left: 3px solid #22b8d6;
+}
+.z-steps-note {
+  margin-top: clamp(28px, 4vw, 48px);
   max-width: 52ch;
   font-size: 15px;
 }

@@ -2,8 +2,9 @@ import { formatMoney } from "@/lib/money";
 import { people } from "@/lib/people";
 
 // ZendID: set up once in Zend; pay with your palm and show you're a real person, without handing
-// over who you are. At shops (Ziro) either palm finds you and the ZendID PIN says yes. On your
-// own phone, and for apps, it's one palm: coming. Apps get a yes and a per-app code, never the
+// over who you are. At shops (Ziro, EARLY ACCESS) either palm finds you and the ZendID PIN says
+// yes; paying from your own phone is one palm then the PIN (EARLY ACCESS). For apps, one palm:
+// coming. Apps get a yes and a per-app code, never the
 // palm, the balance or the money. No @names: an @name is public. Never claim uniqueness.
 // Source of truth: docs/marketing/zendid-truth-2026-12.md.
 //
@@ -193,7 +194,7 @@ export function SealedPass() {
 }
 
 export const PLACES = [
-  { where: "At the counter", line: "Either palm, your PIN, paid. That’s Ziro.", obj: <SealedReceipt />, link: { href: "/ziro", label: "See Ziro →" } },
+  { where: "At the counter · early access", line: "Either palm, your PIN, paid. Or use your palm on your phone. That’s Ziro.", obj: <SealedReceipt />, link: { href: "/ziro", label: "See Ziro →" } },
   { where: "At sign-up · soon", line: "A real person, not a bot. Nothing else handed over.", obj: <SealedWelcome /> },
   { where: "At the gate · soon", line: "The ticket only works in your hand.", obj: <SealedTicket /> },
   { where: "At the gym · soon", line: "Your membership is your hand.", obj: <SealedPass /> },

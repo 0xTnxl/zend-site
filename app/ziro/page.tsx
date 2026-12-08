@@ -21,10 +21,12 @@ import { PalmScan, PLACES as ZENDID_PLACES } from "@/components/IdentityArt";
 import { site } from "@/lib/site";
 import "./ziro.css";
 
-// Ziro is ZendID at the counter, rolling out. One way to pay, as the till does it
-// (ziro_till.dart, ziro/enclave): the shop types the amount, the customer holds up either palm
-// to any camera (back or front), the palm is matched inside the sealed matching system, the till
-// may greet them by first name, and the ZendID PIN says yes. No typed @name, no colour flash.
+// Ziro is ZendID at the counter, in EARLY ACCESS ("at shops that take Ziro"; never "coming soon"
+// or "rolling out"). Two ways to pay, as the app does it (ziro_till.dart, pay_with_palm_screen.dart,
+// ziro/enclave): at the till, the shop types the amount, the customer holds up either palm to any
+// camera (back or front), the till may greet them by first name, and the ZendID PIN says yes. Or
+// the customer scans the till's code with Zend and holds one palm to their own phone, then the
+// ZendID PIN (no PIN for small amounts is COMING). No typed @name, no colour flash.
 // Copy follows docs/marketing/zendid-truth-2026-12.md and .kiro/steering/user-facing-language.md.
 // Same design language as the home page: paper, type, drawn objects, no boxes.
 
@@ -73,7 +75,7 @@ const WAYS = [
 ] as const;
 
 // ZendID beyond the counter: the sealed objects from the ZendID page.
-const BEYOND = ZENDID_PLACES.filter((p) => p.where !== "At the counter");
+const BEYOND = ZENDID_PLACES.filter((p) => !p.where.startsWith("At the counter"));
 
 const HOW: { phrase: ReactNode; body: string; art: ReactNode }[] = [
   {
@@ -119,7 +121,7 @@ const SELLING = [
 
 const BAR = [
   { big: "Palm and PIN", body: "A palm alone never pays at a shop. Your ZendID PIN has to say yes too." },
-  { big: "Every skin tone", body: "Built and tested for every hand, in bright sun and dim canteens, on old phones and new ones." },
+  { big: "Either hand", body: "Left or right, whichever is free, held to any phone camera, back or front." },
   { big: "Your limits", body: "Nothing goes through above the most you set per payment and per day." },
 ];
 
@@ -146,7 +148,7 @@ export default function ZiroPage() {
           <div className="hero-glow z-glow" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <a href="/zendid" className="kicker z-parent">Ziro · ZendID at the counter · Rolling out</a>
+              <a href="/zendid" className="kicker z-parent">Ziro · ZendID at the counter · Early access</a>
               <h1 id="hero-title" className="hero-title z-hero-title">
                 <span className="hero-line">Pay with</span>
                 <span className="hero-line hero-line-soft">
@@ -178,7 +180,7 @@ export default function ZiroPage() {
                   See how it works
                 </a>
               </div>
-              <p className="hero-note">Free to set up. You choose your limits.</p>
+              <p className="hero-note">In early access, at shops that take Ziro. You choose your limits.</p>
             </div>
             <div className="hero-visual">
               <TillDemo />
@@ -224,6 +226,13 @@ export default function ZiroPage() {
                 </Reveal>
               ))}
             </ol>
+            <Reveal className="z-own" delay={60}>
+              <p className="z-step-title">Or pay from your own phone.</p>
+              <p className="z-step-body">
+                Scan the till&rsquo;s code with Zend, check the shop and the amount, and hold one palm to your
+                phone&rsquo;s camera. Then your ZendID PIN, for now. The till turns to Paid by itself.
+              </p>
+            </Reveal>
             <Reveal as="p" className="footnote z-steps-note">
               The PIN pad shuffles every time, so nobody can learn your PIN from where you tap.
             </Reveal>

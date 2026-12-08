@@ -21,8 +21,9 @@ import { site } from "@/lib/site";
 import "./zendid.css";
 
 // ZendID as it works now (docs/marketing/zendid-truth-2026-12.md, .kiro/specs/zendid Revision 2):
-// set up once in Zend (selfie check, palms, ZendID PIN, limits). LIVE: the real-person check and
-// paying at shops with either palm + ZendID PIN (Ziro). COMING: one palm on your own phone,
+// set up once in Zend (selfie check, palms, ZendID PIN, limits). LIVE: set-up and the real-person
+// check. EARLY ACCESS: Ziro at the till (either palm + ZendID PIN) and paying a shop from your own
+// phone (scan the till's code, one palm, ZendID PIN for now). COMING: no PIN for small amounts,
 // "Continue with ZendID" for apps, "your ID was checked". No @names (an @name is public), no
 // colour flash, no uniqueness claims. Copy follows .kiro/steering/user-facing-language.md.
 
@@ -52,7 +53,7 @@ const STEPS = [
 const PLACES: { phrase: string; body: string; art: ReactNode; link?: { href: string; label: string } }[] = [
   {
     phrase: "the counter.",
-    body: "Ziro is ZendID at the till. Hold up either palm, enter your ZendID PIN, and it's paid from your Zend. No card, no phone, no cash. Rolling out now.",
+    body: "Ziro is ZendID at the till. Hold up either palm, enter your ZendID PIN, and it's paid from your Zend. No card, no phone, no cash. In early access, at shops that take Ziro.",
     art: <SealedReceipt />,
     link: { href: "/ziro", label: "See Ziro →" },
   },
@@ -62,9 +63,10 @@ const PLACES: { phrase: string; body: string; art: ReactNode; link?: { href: str
     art: <SealedTicket />,
   },
   {
-    phrase: "your own phone. Soon.",
-    body: "Pay a shop's code, or confirm it's you in another app: hold one palm to your phone's camera. Small amounts won't need your PIN, because a stranger would need your phone too.",
+    phrase: "your own phone.",
+    body: "Scan the till's code with Zend and hold one palm to your phone's camera, then your ZendID PIN. In early access, at shops that take Ziro. Soon, small amounts won't need your PIN, because a stranger would need your phone too.",
     art: <SealedWelcome />,
+    link: { href: "/ziro", label: "See Ziro →" },
   },
   {
     phrase: "the next thing someone builds. Soon.",
@@ -90,7 +92,7 @@ export default function ZendIDPage() {
           <div className="hero-glow zid-glow" aria-hidden="true" />
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <p className="kicker">ZendID by Zend · Rolling out</p>
+              <p className="kicker">ZendID by Zend · New</p>
               <h1 id="hero-title" className="hero-title zid-hero-title">
                 <span className="hero-line">Leave the cards</span>
                 <span className="hero-line hero-line-soft">
@@ -156,7 +158,7 @@ export default function ZendIDPage() {
               <h2 id="zid-where-title" className="anywhere-title">
                 ZendID works at
               </h2>
-              <p className="anywhere-hint">&hellip;the counter today, and more places soon.</p>
+              <p className="anywhere-hint">&hellip;shops today, in early access. More places soon.</p>
             </div>
             <ol className="anywhere-list">
               {PLACES.map((p) => (
@@ -190,8 +192,8 @@ export default function ZendIDPage() {
               </span>
             </Reveal>
             <Reveal as="p" className="lede zid-learn-sub" delay={80}>
-              Apps get a yes and a code that only works for them. Not your palm, your name, your balance or your
-              money. Pictures of your palm are only read on your phone or inside Zend&rsquo;s sealed matching
+              When apps can use ZendID (soon), they get a yes and a code that only works for them. Not your
+              palm, your name, your balance or your money. Pictures of your palm are only read on your phone or inside Zend&rsquo;s sealed matching
               system, and never kept.
             </Reveal>
             <Reveal delay={120}>
@@ -210,8 +212,8 @@ export default function ZendIDPage() {
               <span id="zid-care-title">Prove it&rsquo;s you, without giving yourself away.</span>
             </Reveal>
             <Reveal as="p" className="lede" delay={80}>
-              Your palm finds you, and at a shop your ZendID PIN says yes. A palm alone never pays at a
-              shop, and every check needs you there, holding up your hand.
+              Your palm finds you, and your ZendID PIN says yes, at the till and on your own phone. Every
+              check needs you there, holding up your hand.
             </Reveal>
             <dl className="zid-care-list">
               {CARE.map((c, i) => (
