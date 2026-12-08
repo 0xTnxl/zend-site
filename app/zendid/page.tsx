@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 const STATEMENT =
-  "You carry a card to prove it's you at the till, and hand over your name and your ID to prove it's you online. ZendID needs neither. Your palm is always with you, it's checked live when you hold it up, and nothing else changes hands.";
+  "You carry a card to prove it's you at the till, and hand over your name and your ID to prove it's you online. ZendID needs neither. Your palm is always with you, it's only read when you hold it up, and nothing else changes hands.";
 
 // Setting up, once, in the Zend app (Settings → ZendID). LIVE.
 const STEPS = [
