@@ -1650,6 +1650,9 @@ a {
 }
 .network-cta {
   margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
 }
 .orbit {
   --size: min(500px, 84vw);
@@ -3268,5 +3271,131 @@ a {
   }
   .scan-chip {
     opacity: 1;
+  }
+}
+
+/* ── Discover on the home page ───────────────────────────────── */
+.dsc-art {
+  position: relative;
+  width: min(440px, 84vw);
+  aspect-ratio: 1.04;
+}
+.dsc-tile {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 31%;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  box-shadow:
+    0 30px 44px -22px rgba(15, 15, 14, 0.5),
+    inset 0 0 0 1px rgba(15, 15, 14, 0.08);
+  transform: rotate(var(--r));
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.8s var(--ease);
+}
+.dsc-tile svg {
+  width: 62%;
+  height: 62%;
+}
+.dsc-tile-1 {
+  left: 4%;
+  top: 34%;
+  background: #f4b740;
+}
+.dsc-tile-2 {
+  left: 35%;
+  top: 8%;
+  background: #f2a08b;
+  z-index: 2;
+}
+.dsc-tile-3 {
+  left: 62%;
+  top: 38%;
+  background: #0f0f0e;
+  z-index: 1;
+}
+.dsc-art:hover .dsc-tile-1 {
+  transform: rotate(calc(var(--r) - 3deg)) translateY(-6px);
+}
+.dsc-art:hover .dsc-tile-2 {
+  transform: rotate(calc(var(--r) + 2deg)) translateY(-10px);
+}
+.dsc-art:hover .dsc-tile-3 {
+  transform: rotate(calc(var(--r) + 4deg)) translateY(-6px);
+}
+.dsc-seal {
+  position: absolute;
+  right: 2%;
+  top: 2%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 12px 9px;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 18px 30px -16px rgba(15, 15, 14, 0.4);
+  transform: rotate(6deg);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  z-index: 3;
+}
+.dsc-chip {
+  position: absolute;
+  left: 8%;
+  bottom: 6%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 14px 28px -14px rgba(15, 15, 14, 0.42);
+  font-size: 14px;
+  line-height: 1.15;
+  z-index: 3;
+}
+.dsc-chip strong {
+  display: block;
+  font-weight: 600;
+}
+.dsc-chip small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.dsc-faces {
+  display: inline-flex;
+}
+.dsc-faces .avatar + .avatar {
+  margin-left: -9px;
+}
+/* The apps are dealt in one after another when the section scrolls into view. */
+.js .zid-visual:not([data-shown]) .dsc-tile {
+  opacity: 0;
+  transform: translateY(36px) rotate(var(--r));
+}
+.js .zid-visual:not([data-shown]) .dsc-seal,
+.js .zid-visual:not([data-shown]) .dsc-chip {
+  opacity: 0;
+}
+.dsc-seal,
+.dsc-chip {
+  transition: opacity 0.8s 0.5s var(--ease);
+}
+.dsc-tile-2 {
+  transition-delay: 0.1s;
+}
+.dsc-tile-3 {
+  transition-delay: 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .zid-visual:not([data-shown]) .dsc-tile,
+  .js .zid-visual:not([data-shown]) .dsc-seal,
+  .js .zid-visual:not([data-shown]) .dsc-chip {
+    opacity: 1;
+    transform: rotate(var(--r));
   }
 }

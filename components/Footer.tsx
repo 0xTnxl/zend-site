@@ -11,6 +11,7 @@ export function Footer() {
           <a href={site.appUrl}>Open Zend</a>
           <a href="/zendid">ZendID</a>
           <a href="/ziro">Ziro</a>
+          <a href={site.discoverUrl}>Discover</a>
           <a href={site.developersUrl}>Build on Zend</a>
         </nav>
         <p className="footer-legal">© {new Date().getFullYear()} Zend</p>

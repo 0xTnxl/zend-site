@@ -1,4 +1,5 @@
 import { Borderless } from "@/components/Borderless";
+import { DiscoverSection } from "@/components/DiscoverSection";
 import { Feed } from "@/components/Feed";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
@@ -63,6 +64,7 @@ export default function Home() {
         <WorksIn />
         <ZendIDSection />
         <Feed />
+        <DiscoverSection />
         <Borderless />
         <Network />
         <Promises />

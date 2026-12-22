@@ -32,6 +32,9 @@ export function Header({ home = "#top" }: { home?: string }) {
           <a href="/zendid" className="header-link" aria-current={onZendID ? "page" : undefined}>
             ZendID
           </a>
+          <a href={site.discoverUrl} className="header-link">
+            Discover
+          </a>
           <a href={site.developersUrl} className="header-link">Build on Zend</a>
           <a href={site.appUrl} className="pill pill-ink pill-sm">
             Open Zend

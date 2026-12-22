@@ -55,7 +55,10 @@ export function Network() {
             accounts you approve can move it for you, within limits.
           </Reveal>
           <Reveal className="network-cta" delay={180}>
-            <a href={site.developersUrl} className="text-link">
+            <a href={site.discoverUrl} className="text-link">
+              Browse apps on Discover <span aria-hidden="true">→</span>
+            </a>
+            <a href={site.developersUrl} className="text-link network-cta-link">
               Build on Zend <span aria-hidden="true">→</span>
             </a>
           </Reveal>
