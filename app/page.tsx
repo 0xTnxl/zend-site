@@ -10,7 +10,6 @@ import { Promises } from "@/components/Promises";
 import { Ribbons } from "@/components/Ribbons";
 import { Statement } from "@/components/Statement";
 import { WorksIn } from "@/components/WorksIn";
-import { ZendNote } from "@/components/ZendNote";
 import { ZendIDSection } from "@/components/ZendIDSection";
 import { site } from "@/lib/site";
 
@@ -52,9 +51,6 @@ export default function Home() {
                 <WatchVideo />
               </div>
               <p className="hero-note">Free between people. Sign in with Google.</p>
-            </div>
-            <div className="hero-visual">
-              <ZendNote />
             </div>
           </div>
         </section>
