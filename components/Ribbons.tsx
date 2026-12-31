@@ -1,4 +1,4 @@
-const CONTEXTS = ["a chat", "a link", "an inbox", "a scrap of paper", "a game", "a group chat", "a birthday", "the Moon"];
+const CONTEXTS = ["a chat", "a game", "a group chat", "a party", "a birthday", "a link", "the Moon"];
 const PLACES = ["Lagos", "Lisbon", "Tokyo", "São Paulo", "Seoul", "Nairobi", "Mumbai", "Manila", "Accra", "New York", "Berlin"];
 
 function Track({ items, reverse = false }: { items: string[]; reverse?: boolean }) {

@@ -2,38 +2,23 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChatScene } from "./ChatScene";
-import { GameScene, InboxScene, LinkScene, MoonScene, PaperScene } from "./Scenes";
+import { GameScene, LinkScene } from "./Scenes";
 
 const ITEMS: { phrase: string; body: string; scene: ReactNode }[] = [
   {
     phrase: "a chat.",
-    body: "Ask, pay and reply in the same thread. It sits right next to the words it came with.",
+    body: "Talk, play and pay in the same thread. Money sits right next to the words it came with.",
     scene: <ChatScene />,
+  },
+  {
+    phrase: "a game.",
+    body: "Open one right in a chat and play. Some are just for bragging rights. Others have prizes, with draws nobody can rig.",
+    scene: <GameScene />,
   },
   {
     phrase: "a link.",
     body: "Anyone can collect it, on Zend or not. They sign in with Google and it's theirs. If nobody does in time, it comes back to you.",
     scene: <LinkScene />,
-  },
-  {
-    phrase: "an inbox.",
-    body: "Type an email instead of a name. If they have an inbox, they can have it.",
-    scene: <InboxScene />,
-  },
-  {
-    phrase: "a scrap of paper.",
-    body: "Turn any amount into a code you can read out, write down or stick on a fridge. Whoever holds the code can collect it.",
-    scene: <PaperScene />,
-  },
-  {
-    phrase: "a game.",
-    body: "Apps built on Zend use it for prizes, and for draws nobody can rig. Not the players, not the app, not us.",
-    scene: <GameScene />,
-  },
-  {
-    phrase: "the Moon.",
-    body: "We haven't checked. We're confident.",
-    scene: <MoonScene />,
   },
 ];
 

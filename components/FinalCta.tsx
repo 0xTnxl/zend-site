@@ -15,7 +15,7 @@ export function FinalCta() {
           <span id="final-title">Go make someone&rsquo;s day.</span>
         </Reveal>
         <Reveal as="p" className="final-lede" delay={80}>
-          Down the street or on the Moon. It takes a name, an amount and one tap.
+          Down the street or on the Moon. Say hi, start a game or send something.
         </Reveal>
         <Reveal className="final-actions" delay={140}>
           <a href={site.appUrl} className="pill pill-light">

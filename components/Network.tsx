@@ -51,7 +51,7 @@ export function Network() {
           </Reveal>
           <Reveal as="p" className="lede" delay={120}>
             Zend isn&rsquo;t only between people. Games and tools built on Zend can ask, pay and
-            run fair draws, and they never see your balance or your friends list. Automated
+            run fair draws, and they never see your balance or your list of people. Automated
             accounts you approve can move it for you, within limits.
           </Reveal>
           <Reveal className="network-cta" delay={180}>

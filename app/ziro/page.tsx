@@ -115,7 +115,7 @@ const PAYING = [
 const SELLING = [
   ["Your phone is the till.", "No card machine to buy, rent or charge. Open Ziro in Zend, type the amount, point the camera at their palm."],
   ["Money lands in your Zend.", "The moment it says Paid, it's yours. No waiting days for a payout."],
-  ["Customers from anywhere.", "A visitor from Lisbon pays your stall in Nairobi with their palm. They spend euros, you get shillings."],
+  ["Customers from anywhere.", "A visitor from Lisbon pays your stall in Nairobi with their palm. They spend euros, you see shillings."],
   ["One small Ziro fee.", "A small fee on each payment, and nothing monthly. Refunds are one tap from your Zend."],
 ] as const;
 

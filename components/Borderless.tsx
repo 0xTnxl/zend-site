@@ -54,7 +54,7 @@ export function Borderless() {
             <span id="borderless-title">Borders are for maps.</span>
           </Reveal>
           <Reveal as="p" className="lede" delay={120}>
-            Send to a name, not a bank, a branch or a country. Léa sends euros, Kenji gets yen,
+            Send to a name, not a bank, a branch or a country. Léa sends euros, Kenji sees yen,
             and nobody does the maths. Even if they live nowhere on Earth.
           </Reveal>
           <Reveal delay={180}>

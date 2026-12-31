@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="footer">
       <div className="shell footer-row">
         <p className="footer-brand">
-          Zend <span className="v-muted">· works anywhere</span>
+          Zend <span className="v-muted">· your people, any place</span>
         </p>
         <nav className="footer-nav" aria-label="Footer">
           <a href={site.appUrl}>Open Zend</a>

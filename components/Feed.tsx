@@ -10,19 +10,31 @@ export function Feed() {
         <div className="feed-copy">
           <Reveal as="p" className="kicker">Social</Reveal>
           <Reveal as="h2" className="section-title" delay={60}>
-            <span id="feed-title">Every payment is a moment.</span>
+            <span id="feed-title">Little moments, shared.</span>
           </Reveal>
           <Reveal as="p" className="lede" delay={120}>
-            Your people, wherever they live: the rent split, the wedding gift, the thank-you that
-            came with a 🍲. React, reply, laugh about it later.
+            Your people, wherever they live: game night, the rent split, the thank-you that came with a
+            🍲. React, reply, laugh about it later.
           </Reveal>
           <Reveal as="p" className="lede" delay={180}>
-            Everything starts private. You choose, one payment at a time, who gets to see it.
+            Payments start private. You choose, one at a time, who gets to see them.
           </Reveal>
         </div>
 
         <Reveal className="feed-visual" delay={120}>
           <div aria-hidden="true">
+            <FeedItem
+              from={people.asha}
+              to={people.priya}
+              verb="beat"
+              after="at Coin Flip"
+              amount="🪙"
+              note="loser does the dishes 🍽"
+              where="London"
+              when="now"
+              audience="Friends"
+              reactions={["😂", "🫡"]}
+            />
             <FeedItem
               from={people.lea}
               to={people.jonas}
@@ -43,16 +55,6 @@ export function Feed() {
               reactions={["❤️", "🥹", "🙌"]}
               comment={{ who: people.asha, text: "she sent me one too 😭" }}
             />
-            <FeedItem
-              from={people.rafa}
-              to={people.kemi}
-              amount={formatMoney(100, "BRL")}
-              note="you were right about the final ⚽"
-              where="São Paulo → Lagos"
-              when="3h"
-              audience="Friends"
-              reactions={["🔥", "😂"]}
-            />
           </div>
         </Reveal>
       </div>
@@ -63,6 +65,8 @@ export function Feed() {
 function FeedItem({
   from,
   to,
+  verb = "zended",
+  after,
   amount,
   note,
   where,
@@ -73,6 +77,8 @@ function FeedItem({
 }: {
   from: Person;
   to: Person;
+  verb?: string;
+  after?: string;
   amount: string;
   note: string;
   where: string;
@@ -91,7 +97,8 @@ function FeedItem({
       </div>
       <div className="feed-main">
         <p className="feed-line">
-          <strong>{from.name}</strong> <span className="v-muted">zended</span> <strong>{to.name}</strong>
+          <strong>{from.name}</strong> <span className="v-muted">{verb}</span> <strong>{to.name}</strong>
+          {after && <span className="v-muted"> {after}</span>}
           <span className="feed-when"> · {when}</span>
         </p>
         <p className="feed-note">{note}</p>

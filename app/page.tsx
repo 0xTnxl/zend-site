@@ -31,10 +31,10 @@ export default function Home() {
                 </span>
               </a>
               <h1 id="hero-title" className="hero-title">
-                <span className="hero-line">Cash that works</span>
+                <span className="hero-line">Your people,</span>
                 <span className="hero-line hero-line-soft">
                   <span className="hero-any">
-                    anywhere.
+                    any place.
                     <svg className="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
                       <path d="M4 18 C 70 6, 190 2, 296 12" pathLength={1} />
                     </svg>
@@ -42,8 +42,8 @@ export default function Home() {
                 </span>
               </h1>
               <p className="hero-lede">
-                Social, borderless and as easy as a text. Hand it to a name, drop it in a chat or
-                leave it as a link. It lands in their currency, wherever they are.
+                Chat, play, chip in. When it&rsquo;s money, hand it to a name, drop it in a chat or
+                leave it as a link, and it shows up in their currency.
               </p>
               <div className="hero-actions">
                 <a href={site.appUrl} className="pill pill-ink">
@@ -60,13 +60,14 @@ export default function Home() {
         </section>
 
         <Ribbons />
+        {/* People doing things together come before money (copy guide §1). */}
+        <DiscoverSection />
+        <Network />
+        <Feed />
         <Statement />
         <WorksIn />
-        <ZendIDSection />
-        <Feed />
-        <DiscoverSection />
         <Borderless />
-        <Network />
+        <ZendIDSection />
         <Promises />
         <FinalCta />
       </main>

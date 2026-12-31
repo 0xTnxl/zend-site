@@ -15,9 +15,9 @@ const geist = localFont({
   display: "swap",
 });
 
-const title = "Zend · Cash that works anywhere";
+const title = "Zend · Your people, any place";
 const description =
-  "Social, borderless and as easy as a text. Hand it to a name, drop it in a chat or leave it as a link. It lands in their currency, wherever they are. Free between people.";
+  "Chat, play and send money with your people, near or far.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
