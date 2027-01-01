@@ -84,10 +84,6 @@ export function Header({ home = "#top" }: { home?: string }) {
         onPointerLeave={(e) => {
           if (hovering(e)) later(220, false);
         }}
-        // Tabbing out closes it.
-        onBlur={(e) => {
-          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
-        }}
       >
         <div className="shell header-row">
           <a href={home} className="brand" aria-label={home === "#top" ? "Zend, back to top" : "Zend home"} onClick={close}>
@@ -99,7 +95,13 @@ export function Header({ home = "#top" }: { home?: string }) {
             <span className="header-watch" onClick={close}>
               <WatchVideo className="header-link" />
             </span>
-            <div className="explore">
+            <div
+              className="explore"
+              // Tabbing out of the button and its panel closes it.
+              onBlur={(e) => {
+                if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
+              }}
+            >
               <button
                 ref={button}
                 type="button"
