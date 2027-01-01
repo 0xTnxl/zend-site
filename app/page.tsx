@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LaunchVideo, WatchVideo } from "@/components/LaunchVideo";
 import { Promises } from "@/components/Promises";
+import { Statement } from "@/components/Statement";
 import { Together } from "@/components/Together";
 import { site } from "@/lib/site";
 
@@ -28,10 +29,7 @@ export default function Home() {
                   </span>
                 </span>
               </h1>
-              <p className="hero-lede">
-                Zend is a social app where you chat, hang out and send money with your people,
-                wherever they are.
-              </p>
+              <p className="hero-lede">Chat, hang out, chip in.</p>
               <div className="hero-actions">
                 <a href={site.appUrl} className="pill pill-ink">
                   Open Zend
@@ -45,6 +43,7 @@ export default function Home() {
 
         {/* One idea: do things with your people, wherever they are. Everything else Zend does is
             a click away in the header's Explore menu. */}
+        <Statement />
         <Together />
         <FeedSection />
         <Borderless />

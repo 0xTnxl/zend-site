@@ -428,7 +428,6 @@ a {
   }
 }
 .hero-lede {
-  text-wrap: balance;
   margin-top: 34px;
   max-width: 34ch;
   font-size: clamp(18px, 1.55vw, 22px);
