@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Currency } from "@/lib/money";
 import type { Person } from "@/lib/people";
-import "./phone.css";
+import { Disc, Icon, Phone } from "./Phone";
 
 // A phone running Zend's chat screen. Sizes, colours and icons are copied from the app
 // (zendapp: dm_thread_screen.dart, dm_message_bubble.dart, dm_input_bar.dart, zapp_card.dart),
@@ -30,33 +30,6 @@ export interface Thread {
   history: Msg[];
   /** Arrives one at a time once the phone scrolls into view. */
   live: Msg[];
-}
-
-// Phosphor icons, as in the app.
-const ICONS = {
-  back: "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z",
-  more: "M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM128,72a12,12,0,1,0-12-12A12,12,0,0,0,128,72Zm0,112a12,12,0,1,0,12,12A12,12,0,0,0,128,184Z",
-  plus: "M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208Zm-32-80a8,8,0,0,1-8,8H136v32a8,8,0,0,1-16,0V136H88a8,8,0,0,1,0-16h32V88a8,8,0,0,1,16,0v32h32A8,8,0,0,1,176,128Z",
-  apps: "M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z",
-  check: "M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z",
-  checks: "M152.41,88.56l-89.6,88a12,12,0,0,1-16.82,0L7.59,138.85a12,12,0,0,1,16.82-17.13l30,29.46,81.19-79.74a12,12,0,0,1,16.82,17.12Zm96.15-17a12,12,0,0,0-17-.15L150.4,151.18l-7.88-7.74a12,12,0,0,0-16.82,17.12l16.29,16a12,12,0,0,0,16.82,0l89.6-88A12,12,0,0,0,248.56,71.59Z",
-  up: "M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z",
-};
-
-function Icon({ name, size }: { name: keyof typeof ICONS; size: number }) {
-  return (
-    <svg className="ph-icon" width={size} height={size} viewBox="0 0 256 256" aria-hidden="true">
-      <path d={ICONS[name]} />
-    </svg>
-  );
-}
-
-function Disc({ person, size }: { person: Person; size: number }) {
-  return (
-    <span className="ph-disc" style={{ width: size, height: size, background: person.tint, fontSize: size * 0.42 }}>
-      {person.name.charAt(0)}
-    </span>
-  );
 }
 
 /** The payment card's amount: the digits lead, the sign, symbol and cents sit small and raised. */
@@ -130,20 +103,7 @@ export function PhoneChat({ thread }: { thread: Thread }) {
   const shown = [...history, ...live.slice(0, s.count)];
 
   return (
-    <div className="phone" ref={ref}>
-      <div className="ph-screen">
-        <div className="ph-status">
-          <span className="ph-clock">{clock}</span>
-          <span className="ph-island" />
-          <svg className="ph-signals" width="72" height="13" viewBox="0 0 72 13">
-            <path d="M0 9h3v4H0zM5 6.5h3V13H5zM10 3.5h3V13h-3zM15 0h3v13h-3z" />
-            <path d="M33 2.2c3 0 5.800 1.15 7.9 3.1l-1.5 1.55A9.2 9.2 0 0 0 33 4.35a9.2 9.2 0 0 0-6.4 2.5L25.1 5.300A11.4 11.4 0 0 1 33 2.2Zm0 4.300c1.8 0 3.5.7 4.75 1.85l-1.55 1.55A4.6 4.6 0 0 0 33 8.65a4.6 4.6 0 0 0-3.2 1.25l-1.55-1.55A6.800 6.800 0 0 1 33 6.500Zm0 4.250c.6 0 1.2.22 1.65.6L33 13l-1.65-1.65c.45-.38 1.05-.6 1.650-.6Z" />
-            <rect x="46.500" y="0.500" width="22" height="12" rx="3.800" fill="none" stroke="currentColor" strokeOpacity=".4" />
-            <rect x="48.500" y="2.500" width="16" height="8" rx="2" />
-            <path d="M70 4.500c1 .35 1.6 1.100 1.6 2s-.6 1.650-1.600 2z" fillOpacity=".45" />
-          </svg>
-        </div>
-
+    <Phone clock={clock} ref={ref}>
         <div className="ph-header">
           <span className="ph-back">
             <Icon name="back" size={26} />
@@ -250,10 +210,6 @@ export function PhoneChat({ thread }: { thread: Thread }) {
           </span>
           <span className="ph-field">Message</span>
         </div>
-        <div className="ph-home">
-          <i />
-        </div>
-      </div>
-    </div>
+    </Phone>
   );
 }

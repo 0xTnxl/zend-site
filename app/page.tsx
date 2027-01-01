@@ -1,4 +1,5 @@
 import { Borderless } from "@/components/Borderless";
+import { FeedSection } from "@/components/FeedSection";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -27,7 +28,10 @@ export default function Home() {
                   </span>
                 </span>
               </h1>
-              <p className="hero-lede">Chat, hang out, chip in.</p>
+              <p className="hero-lede">
+                Zend is a social app where you chat, hang out and send money with your people,
+                wherever they are.
+              </p>
               <div className="hero-actions">
                 <a href={site.appUrl} className="pill pill-ink">
                   Open Zend
@@ -42,6 +46,7 @@ export default function Home() {
         {/* One idea: do things with your people, wherever they are. Everything else Zend does is
             a click away in the header's Explore menu. */}
         <Together />
+        <FeedSection />
         <Borderless />
         <Promises />
         <FinalCta />

@@ -2878,3 +2878,22 @@ a {
     display: none;
   }
 }
+
+/* ── The Feed ────────────────────────────────────────────────── */
+.keepup {
+  padding: clamp(72px, 10vw, 140px) 0;
+}
+.keepup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.keepup .lede + .lede {
+  margin-top: 16px;
+}
+@media (max-width: 960px) {
+  .keepup-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
