@@ -261,87 +261,6 @@ a {
   color: var(--ink);
 }
 
-/* Explore: the header's one menu, the same on every screen size. */
-.explore {
-  position: relative;
-}
-.explore-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  list-style: none;
-  padding: 10px 0;
-}
-.explore-button::-webkit-details-marker {
-  display: none;
-}
-.explore-button svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.25s var(--ease);
-}
-.explore[open] .explore-button {
-  color: var(--ink);
-}
-.explore[open] .explore-button svg {
-  transform: rotate(180deg);
-}
-.explore-panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 320px;
-  list-style: none;
-  padding: 8px;
-  border-radius: 20px;
-  background: var(--paper);
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 24px 48px -20px rgba(15, 15, 14, 0.28);
-}
-.explore-panel a {
-  display: block;
-  padding: 12px 14px;
-  border-radius: 14px;
-  transition: background-color 0.2s;
-}
-.explore-panel a:hover,
-.explore-panel a[aria-current="page"] {
-  background: var(--page);
-}
-.explore-panel strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.explore-panel span {
-  display: block;
-  margin-top: 2px;
-  font-size: 14px;
-  color: var(--muted);
-}
-@media (max-width: 720px) {
-  /* Hang the panel from the header itself so it can't run off the left edge. */
-  .header-row {
-    position: relative;
-  }
-  .explore {
-    position: static;
-  }
-  .explore-panel {
-    top: 100%;
-    right: var(--gutter);
-    width: min(320px, 100% - var(--gutter) * 2);
-  }
-}
-
 /* ── Hero ────────────────────────────────────────────────────── */
 
 .hero {
@@ -1762,9 +1681,6 @@ a {
   .header-link .watch-play {
     width: 20px;
     height: 20px;
-  }
-  .header-link.explore-button {
-    font-size: 14px;
   }
   /* Hero link: a size down to sit beside the Open Zend button. */
   .text-link.watch {
