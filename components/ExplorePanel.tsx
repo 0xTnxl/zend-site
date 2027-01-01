@@ -119,11 +119,13 @@ export function ExplorePanel() {
         </p>
         <div className="mega-art mega-term" aria-hidden="true">
           <p>
-            <b>$</b> zend apps create hello &quot;Hello&quot;
+            <b>$</b>
+            {' zend apps create hello "Hello"'}
           </p>
           <p className="mega-out">Created hello</p>
           <p>
-            <b>$</b> zend apps deploy
+            <b>$</b>
+            {' zend apps deploy'}
           </p>
           <p className="mega-out">
             Deployed hello v1

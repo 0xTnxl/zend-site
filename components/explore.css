@@ -79,6 +79,14 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+  /* Their shadows would be cut off where the panel starts. */
+  .header.is-menu-open .pill,
+  .header.is-menu-open .watch-play {
+    box-shadow: none;
+  }
+  .header.is-menu-open .watch-play {
+    background: var(--page-2);
+  }
   .mega-scrim.is-open {
     visibility: visible;
     opacity: 1;
@@ -378,6 +386,31 @@
   .mega-art-id .seal {
     width: 88px;
     height: 88px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1023.98px) {
+  .mega .mega-apps {
+    column-gap: 8px;
+    padding: 0 6px;
+  }
+  .mega-apps a {
+    font-size: 10px;
+    letter-spacing: -0.01em;
+  }
+  .mega-art-id .seal {
+    width: 66px;
+    height: 66px;
+  }
+  .mega-chip {
+    gap: 5px;
+    padding: 5px 9px 5px 5px;
+    font-size: 11px;
+  }
+  .mega-chip i {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
   }
 }
 
