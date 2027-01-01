@@ -40,7 +40,7 @@ export default async function OpenGraphImage() {
           <span style={{ fontWeight: 300 }}>any place.</span>
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#5C5B57" }}>
-          Chat, play, chip in.
+          Chat, hang out, chip in.
         </div>
       </div>
     ),

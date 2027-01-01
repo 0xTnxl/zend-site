@@ -17,7 +17,7 @@ const geist = localFont({
 
 const title = "Zend · Your people, any place";
 const description =
-  "Chat, play and send money with your people, near or far.";
+  "Chat, hang out and send money with your people, near or far.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

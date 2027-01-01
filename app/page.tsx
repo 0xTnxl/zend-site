@@ -27,7 +27,7 @@ export default function Home() {
                   </span>
                 </span>
               </h1>
-              <p className="hero-lede">Chat, play, chip in.</p>
+              <p className="hero-lede">Chat, hang out, chip in.</p>
               <div className="hero-actions">
                 <a href={site.appUrl} className="pill pill-ink">
                   Open Zend
