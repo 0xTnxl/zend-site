@@ -116,12 +116,16 @@
   .mega .mega-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: repeat(4, auto);
     padding-top: 12px;
     padding-bottom: 36px;
   }
   .mega-col {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     padding: 0 clamp(20px, 2.6vw, 40px);
     border-left: 1px solid var(--line);
     opacity: 0;
@@ -172,7 +176,6 @@
   .mega-about {
     order: 1;
     margin-top: 8px;
-    min-height: 4.5em;
     font-size: 15px;
     line-height: 1.5;
     color: var(--muted);
@@ -191,6 +194,7 @@
   }
   .mega-links {
     order: 2;
+    align-self: stretch;
     margin-top: 16px;
     border-top: 1px solid var(--line);
     padding-top: 8px !important;
@@ -218,6 +222,7 @@
   .mega-links-two {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    align-content: start;
     column-gap: 20px;
   }
 
@@ -389,6 +394,25 @@
   }
 }
 
+/* Short laptop screens: a shorter picture so every link stays on screen. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .mega-art {
+    height: 112px;
+    margin-bottom: 14px;
+  }
+  .mega-art-id .seal {
+    width: 88px;
+    height: 88px;
+  }
+  .mega-apps img {
+    width: min(48px, 100%);
+  }
+  .mega-links a {
+    padding: 5px 0;
+  }
+}
+
+/* The narrowest of the wide layout. Kept after the short-screen rules so its sizes win. */
 @media (min-width: 900px) and (max-width: 1023.98px) {
   .mega .mega-apps {
     column-gap: 8px;
@@ -411,24 +435,6 @@
     width: 16px;
     height: 16px;
     font-size: 10px;
-  }
-}
-
-/* Short laptop screens: a shorter picture so every link stays on screen. */
-@media (min-width: 900px) and (max-height: 760px) {
-  .mega-art {
-    height: 112px;
-    margin-bottom: 14px;
-  }
-  .mega-art-id .seal {
-    width: 88px;
-    height: 88px;
-  }
-  .mega-apps img {
-    width: min(48px, 100%);
-  }
-  .mega-links a {
-    padding: 5px 0;
   }
 }
 
